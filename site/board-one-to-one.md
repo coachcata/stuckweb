@@ -43,6 +43,8 @@ Questions owners bring to the board
 - How do I take people on this journey?
 - What team do I need for the future, and how do I grow the one I have?
 
+And much more. Whatever is needed to get a better perspective on the situation you bring.
+
 ### Everything goes up (Your call)
 
 Whatever is live that fortnight: a hire, a price, a client, a plan you keep putting off. All of it, so nothing stays in your head.

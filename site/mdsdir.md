@@ -69,6 +69,8 @@ Questions leaders bring to the board
 - How do I take people on this journey?
 - What team do I need for the future, and how do I grow the one I have?
 
+And much more. Whatever is needed to get a better perspective on the situation you bring.
+
 ## The online whiteboard
 
 ### Join from your laptop.
