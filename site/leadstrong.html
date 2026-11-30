@@ -623,13 +623,14 @@
   @media (max-width: 700px) { .vrow { grid-template-columns: 1fr; gap: 2rem; } }
 
   /* ─── Board prompts ─── */
-  .board-prompts { margin: 2.2rem 0 0; padding: 1.4rem 0 0 1.4rem; border-left: 2px solid var(--cognac); max-width: 62ch; }
-  .board-prompts .bp-h { font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--cognac); margin: 0 0 .9rem; }
-  .board-prompts ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 2rem; }
-  .board-prompts li { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--bone); }
-  .board-prompts .bp-more { color: var(--stone); font-size: .95rem; line-height: 1.6; margin: 0 0 1rem; }
-  .board-prompts .bp-link { font-size: .85rem; color: var(--cognac); text-decoration: none; border-bottom: 1px solid currentColor; }
-  @media (max-width: 700px) { .board-prompts ul { grid-template-columns: 1fr; } }
+  .board-prompts { margin: 2.6rem 0; padding: .4rem 0 .4rem 1.6rem; border-left: 2px solid var(--cognac); max-width: 900px; }
+  .board-prompts .bp-h { font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--cognac); margin: 0 0 1.2rem; }
+  .board-prompts ul { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 2.4rem; }
+  .board-prompts li { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--bone); margin: 0; }
+  .board-prompts .bp-boards { display: grid; grid-template-columns: repeat(6, 1fr); gap: .7rem; margin: 0 0 1.4rem; }
+  .board-prompts .bp-boards img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; display: block; border-radius: 2px; }
+  .board-prompts .bp-more { color: var(--stone); font-size: .95rem; line-height: 1.6; margin: 0; }
+  @media (max-width: 760px) { .board-prompts ul { grid-template-columns: 1fr; } .board-prompts .bp-boards { grid-template-columns: repeat(3, 1fr); } }
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
@@ -816,7 +817,7 @@
   <div class="folio">05 · <span>A Session</span></div>
   <h2 class="pack-h2">You choose the decision. We leave with it made.</h2>
   <p class="pack-lead">Every session is a Whiteboard Session. Your thinking, out of your head, onto the board, into a solution. What goes up is your call, and it is always something live.</p>
-<div class="board-prompts"><p class="bp-h">Questions leaders bring to the board</p><ul><li>How did we get here, and where are we really going?</li><li>Two strong options: which way do we go?</li><li>Double down, or do something different?</li><li>Who should sit where?</li><li>How do I take people on this journey?</li><li>What team do I need for the future, and how do I grow the one I have?</li></ul><p class="bp-more">And much more. Whatever is needed to get a better perspective on the situation you bring.</p><a class="bp-link" href="/#on-the-board">See what goes on the board &rarr;</a></div>
+<div class="board-prompts"><p class="bp-h">Questions leaders bring to the board</p><ul><li>How did we get here, and where are we really going?</li><li>Two strong options: which way do we go?</li><li>Double down, or do something different?</li><li>Who should sit where?</li><li>How do I take people on this journey?</li><li>What team do I need for the future, and how do I grow the one I have?</li></ul><div class="bp-boards"><img src="/images/board/timeline.jpg" alt="Whiteboard: Timeline" loading="lazy" width="1200" height="750"><img src="/images/board/org-chart.jpg" alt="Whiteboard: Organisation chart" loading="lazy" width="1200" height="750"><img src="/images/board/message.jpg" alt="Whiteboard: The message for change" loading="lazy" width="1200" height="750"><img src="/images/board/team.jpg" alt="Whiteboard: Building the team" loading="lazy" width="1200" height="750"><img src="/images/board/develop.jpg" alt="Whiteboard: Developing each leader" loading="lazy" width="1200" height="750"><img src="/images/board/in-sync.jpg" alt="Whiteboard: Leaders in sync" loading="lazy" width="1200" height="750"></div><p class="bp-more">And much more. Whatever is needed to get a better perspective on the situation you bring.</p></div>
   <div class="session-blocks">
     <div class="session-block">
       <h3>You bring the live one.</h3>
