@@ -60,6 +60,15 @@ Each session starts with whatever is live for you that week, whether that is a b
 
 I ask questions first. Often the answer is already in your thinking, and when it isn't, I'll help you get to it. When it helps, I give you my honest view as well. Most sessions run online, with the whiteboard shared live on your screen. In person works too, and where a company wants it, I travel to the team.
 
+Questions leaders bring to the board
+
+- How did we get here, and where are we really going?
+- Two strong options: which way do we go?
+- Double down, or do something different?
+- Who should sit where?
+- How do I take people on this journey?
+- What team do I need for the future, and how do I grow the one I have?
+
 ## The online whiteboard
 
 ### Join from your laptop.

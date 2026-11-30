@@ -621,6 +621,14 @@
   .parts button:focus-visible { outline: 1px solid var(--cognac); outline-offset: 4px; }
   .vrow { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.4rem; }
   @media (max-width: 700px) { .vrow { grid-template-columns: 1fr; gap: 2rem; } }
+
+  /* ─── Board prompts ─── */
+  .board-prompts { margin: 2.2rem 0 0; padding: 1.4rem 0 0 1.4rem; border-left: 2px solid var(--cognac); max-width: 62ch; }
+  .board-prompts .bp-h { font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--cognac); margin: 0 0 .9rem; }
+  .board-prompts ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 2rem; }
+  .board-prompts li { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--bone); }
+  .board-prompts .bp-link { font-size: .85rem; color: var(--cognac); text-decoration: none; border-bottom: 1px solid currentColor; }
+  @media (max-width: 700px) { .board-prompts ul { grid-template-columns: 1fr; } }
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
@@ -807,6 +815,7 @@
   <div class="folio">05 · <span>A Session</span></div>
   <h2 class="pack-h2">You choose the decision. We leave with it made.</h2>
   <p class="pack-lead">Every session is a Whiteboard Session. Your thinking, out of your head, onto the board, into a solution. What goes up is your call, and it is always something live.</p>
+<div class="board-prompts"><p class="bp-h">Questions leaders bring to the board</p><ul><li>How did we get here, and where are we really going?</li><li>Two strong options: which way do we go?</li><li>Double down, or do something different?</li><li>Who should sit where?</li><li>How do I take people on this journey?</li><li>What team do I need for the future, and how do I grow the one I have?</li></ul><a class="bp-link" href="/#on-the-board">See what goes on the board &rarr;</a></div>
   <div class="session-blocks">
     <div class="session-block">
       <h3>You bring the live one.</h3>

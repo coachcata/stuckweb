@@ -770,6 +770,14 @@
   .clips.portrait .clip video { aspect-ratio: 9/16; }
   @media (max-width: 900px) { .tfilms { grid-template-columns: 1fr 1fr; } .tfilm.wide { grid-column: 1 / -1; } }
   @media (max-width: 600px) { .tfilms { grid-template-columns: 1fr; gap: 2.2rem; } .clips.portrait { grid-template-columns: 1fr 1fr 1fr; gap: 0.6rem; } }
+
+  /* ─── Board prompts ─── */
+  .board-prompts { margin: 2.2rem 0 0; padding: 1.4rem 0 0 1.4rem; border-left: 2px solid var(--cognac); max-width: 62ch; }
+  .board-prompts .bp-h { font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--cognac); margin: 0 0 .9rem; }
+  .board-prompts ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 2rem; }
+  .board-prompts li { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--bone); }
+  .board-prompts .bp-link { font-size: .85rem; color: var(--cognac); text-decoration: none; border-bottom: 1px solid currentColor; }
+  @media (max-width: 700px) { .board-prompts ul { grid-template-columns: 1fr; } }
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
@@ -993,6 +1001,7 @@
     <p>Each session starts with whatever is live for you that week, whether that is a board presentation, a difficult director, a portfolio decision or the role you are working towards. It all goes up on the whiteboard, and we work through each issue until you leave with decisions made and actions agreed. At the next session we check every one, so nothing slips.</p>
     <p>I ask questions first. Often the answer is already in your thinking, and when it isn't, I'll help you get to it. When it helps, I give you my honest view as well. Most sessions run online, with the whiteboard shared live on your screen. In person works too, and where a company wants it, I travel to the team.</p>
   </div>
+<div class="board-prompts"><p class="bp-h">Questions leaders bring to the board</p><ul><li>How did we get here, and where are we really going?</li><li>Two strong options: which way do we go?</li><li>Double down, or do something different?</li><li>Who should sit where?</li><li>How do I take people on this journey?</li><li>What team do I need for the future, and how do I grow the one I have?</li></ul><a class="bp-link" href="/#on-the-board">See what goes on the board &rarr;</a></div>
 </section>
 
 <!-- ════ How it works online ════ -->

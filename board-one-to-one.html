@@ -521,6 +521,14 @@ footer .wm img{height:34px;width:auto}
 @media(max-width:1180px){.navr .st{display:none}}
 @media(max-width:900px){.gn .hide-sm{display:none}.gn .dd>a::after{display:none}.gn .dd ul{display:none}}
 @media(max-width:420px){.gn{gap:1rem}.gn a{letter-spacing:.1em}}
+
+  /* ─── Board prompts ─── */
+  .board-prompts { margin: 2.2rem 0 0; padding: 1.4rem 0 0 1.4rem; border-left: 2px solid var(--cog); max-width: 62ch; }
+  .board-prompts .bp-h { font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--cog); margin: 0 0 .9rem; }
+  .board-prompts ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: .55rem 2rem; }
+  .board-prompts li { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.2rem; line-height: 1.35; color: var(--bone); }
+  .board-prompts .bp-link { font-size: .85rem; color: var(--cog); text-decoration: none; border-bottom: 1px solid currentColor; }
+  @media (max-width: 700px) { .board-prompts ul { grid-template-columns: 1fr; } }
 </style></head><body>
 <nav><div class="wrap"><a href="/board/one-to-one" class="wm"><img class="lk" src="/images/logo-at-theboard-one-to-one-lockup-dark.png" alt="at.theboard one-to-one" width="246" height="19"><img class="mk" src="/images/logo-at-theboard-one-to-one-mark-dark-88.png" alt="at.theboard one-to-one" width="40" height="40"></a>
 <div class="navr"><ul class="gn">
@@ -574,6 +582,7 @@ footer .wm img{height:34px;width:auto}
 <div class="eb">How a session works</div>
 <h2>Out of your head and <em>onto the whiteboard</em></h2>
 <p class="lead">Each session runs for 90 minutes.</p>
+<div class="board-prompts"><p class="bp-h">Questions owners bring to the board</p><ul><li>How did we get here, and where are we really going?</li><li>Two strong options: which way do we go?</li><li>Double down, or do something different?</li><li>Who should sit where?</li><li>How do I take people on this journey?</li><li>What team do I need for the future, and how do I grow the one I have?</li></ul><a class="bp-link" href="/#on-the-board">See what goes on the board &rarr;</a></div>
 <div class="steps">
 <div class="step"><div class="n">01</div><div><h3>Everything goes up</h3><p>Whatever is live that fortnight: a hire, a price, a client, a plan you keep putting off. All of it, so nothing stays in your head.</p></div><div class="t">Your call</div></div>
 <div class="step"><div class="n">02</div><div><h3>We work through each one</h3><p>I ask questions first, so the thinking on the whiteboard is yours. Then I give you my honest view.</p></div><div class="t">Questions first</div></div>
