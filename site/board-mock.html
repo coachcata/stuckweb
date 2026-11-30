@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<!-- ════ GOOGLE ANALYTICS (GA4) ════ -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2Z17HSYFCV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2Z17HSYFCV');
+</script>
+<!-- ════ END GOOGLE ANALYTICS ════ -->
+
+<meta name="robots" content="noindex" /><title>MOCKUP Catalyst Growth Coaching, Strategic Thinking Partnership</title>
+
+<!-- ════ SEO METADATA ════ -->
+<meta name="description" content="Your thinking, out of your head, onto the board, into a solution. The Whiteboard Sessions for senior leaders, founders and teams." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://catalystgrowthcoach.co.uk/" />
+<meta property="og:title" content="Catalyst Growth Coaching, Strategic Thinking Partnership" />
+<meta property="og:description" content="Your thinking, out of your head, onto the board, into a solution. The Whiteboard Sessions for senior leaders, founders and teams." />
+<meta property="og:image" content="https://catalystgrowthcoach.co.uk/images/og-image.jpg" />
+<meta property="og:site_name" content="John Obidipe | Catalyst Growth Coaching" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Catalyst Growth Coaching, Strategic Thinking Partnership" />
+<meta name="twitter:description" content="Your thinking, out of your head, onto the board, into a solution. The Whiteboard Sessions for senior leaders, founders and teams." />
+<meta name="twitter:image" content="https://catalystgrowthcoach.co.uk/images/og-image.jpg" />
+<link rel="canonical" href="https://catalystgrowthcoach.co.uk/" />
+<!-- ════ END SEO METADATA ════ -->
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg:         #0C0C0E;
+    --bg-2:       #0A0A0C;
+    --bg-3:       #1A1A20;
+    --card:       #1E1E26;
+    --bone:       #F2F0EC;
+    --stone:      #A8A5A0;
+    --ash:        #6B6862;
+    --cognac:     #C8956C;
+    --cognac-2:   #D4A97D;
+    --line:       rgba(200,149,108,0.12);
+    --line-strong:rgba(200,149,108,0.28);
+    --font-d: 'Cormorant Garamond', Georgia, serif;
+    --font-b: 'DM Sans', -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--bone);
+    font-family: var(--font-b);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--cognac); color: var(--bg); }
+
+  em.accent { font-style: italic; color: var(--cognac); font-weight: 400; }
+
+  /* ─── Nav ─── */
+  nav.top {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.5rem 2.5vw;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(12,12,14,0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.top .brand {
+    font-family: var(--font-d); font-size: 1.2rem; font-weight: 500;
+    letter-spacing: 0.02em; color: var(--bone); text-decoration: none;
+  }
+  nav.top .brand span { color: var(--cognac); }
+  nav.top ul {
+    display: flex; gap: 2rem; list-style: none; align-items: center;
+  }
+  nav.top ul a {
+    font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--stone); text-decoration: none; font-weight: 500;
+    transition: color 0.3s;
+  }
+  nav.top ul a:hover { color: var(--cognac); }
+  nav.top ul a.cta {
+    color: var(--cognac); border: 1px solid var(--line-strong);
+    padding: 0.7rem 1.3rem; border-radius: 2px; transition: all 0.3s;
+  }
+  nav.top ul a.cta:hover {
+    background: rgba(200,149,108,0.08); border-color: var(--cognac);
+  }
+  /* Programmes dropdown */
+  nav.top .has-dropdown { position: relative; }
+  nav.top .has-dropdown > a::after {
+    content: '▾'; margin-left: 0.4rem; font-size: 0.7em; color: var(--cognac); opacity: 0.6;
+  }
+  nav.top .dropdown {
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: rgba(12,12,14,0.95);
+    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--line-strong); border-radius: 2px;
+    padding: 0.8rem 0; min-width: 180px;
+    display: flex; flex-direction: column; gap: 0;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease;
+    list-style: none;
+  }
+  nav.top .has-dropdown:hover .dropdown,
+  nav.top .has-dropdown:focus-within .dropdown {
+    opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0);
+  }
+  nav.top .dropdown li { display: block; }
+  nav.top .dropdown { gap: 0; } /* menu: items sit close together */
+  nav.top .dropdown a { white-space: nowrap; /* menu */
+    display: block; padding: 0.6rem 1.4rem; font-size: 0.7rem;
+    letter-spacing: 0.18em; color: var(--stone);
+  }
+  nav.top .dropdown a:hover { color: var(--cognac); background: rgba(200,149,108,0.06); }
+
+  /* ─── Scene base ─── */
+  section.scene {
+    min-height: auto; padding: 10vh 6vw;
+    position: relative; display: flex;
+  }
+
+  /* ─── Folio markers ─── */
+  .folio {
+    font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--ash);
+  }
+  .folio span { color: var(--cognac); }
+
+  /* ─── Eyebrow label ─── */
+  .eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--cognac); font-weight: 600;
+  }
+  .eyebrow em { font-style: italic; font-weight: 600; }
+
+  /* ══ Clip Scene (full-bleed video) ══ */
+  section.scene.scene-clip {
+    min-height: auto; padding: 0;
+    flex-direction: column;
+  }
+  .scene-clip .clip-frame {
+    position: relative; width: 100%;
+    aspect-ratio: 16/9; max-height: 85vh;
+    overflow: hidden; background: #0A0A0C;
+  }
+  .scene-clip .clip-frame video {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    display: block;
+  }
+  .scene-clip .clip-caption {
+    position: absolute; right: 1.5rem; bottom: 1.2rem; z-index: 2;
+    font-family: var(--font-b); font-size: 0.66rem;
+    letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--cognac); font-weight: 600;
+    padding: 0.5rem 0.8rem;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,0.5));
+  }
+  .scene-clip .clip-copy {
+    padding: 10vh 6vw;
+    display: flex; flex-direction: column; align-items: flex-start;
+    max-width: 100%;
+  }
+  .scene-clip .clip-copy.centred { align-items: center; text-align: center; }
+  .scene-clip .clip-copy.centred .body { max-width: 60ch; }
+  .scene-clip .clip-copy .folio { margin-bottom: 3rem; }
+  .scene-clip .clip-copy h2 {
+    font-family: var(--font-d); font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15; max-width: 22ch; margin-bottom: 2.5rem;
+  }
+  .scene-clip .clip-copy h2 em { font-style: italic; color: var(--cognac); font-weight: 400; }
+  .scene-clip .clip-copy .body {
+    max-width: 56ch; font-family: var(--font-d); font-weight: 300;
+    font-size: 1.25rem; line-height: 1.65; color: var(--stone);
+  }
+  .scene-clip .clip-copy .body p { margin-bottom: 1.2rem; }
+  .scene-clip .clip-copy .body em { font-style: italic; color: var(--bone); font-weight: 300; }
+  .scene-clip .clip-copy .body em.accent { color: var(--cognac); font-weight: 400; }
+
+  /* ══ Premise scene (Scene 01, homepage; landscape drill-landscape.mp4, full-bleed) ══ */
+  .scene-premise-clip {
+    min-height: 100vh; padding: 0;
+    flex-direction: column;
+    background: var(--bg);
+  }
+  .scene-premise-clip .top-label {
+    padding: 16vh 6vw 2vh;
+    font-size: 0.68rem; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--cognac); font-weight: 600;
+  }
+  .scene-premise-clip .orient-line {
+    margin: 0; padding: 0 6vw 0.8rem;
+    max-width: 62ch;
+    font-family: var(--font-b); font-weight: 400;
+    font-size: clamp(0.92rem, 1.5vw, 1.05rem);
+    line-height: 1.55; letter-spacing: 0.01em;
+    color: var(--stone);
+  }
+  .scene-premise-clip .orient-sub {
+    padding: 0 6vw 4vh; max-width: 62ch;
+    font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ash);
+  }
+  .scene-premise-clip .clip-frame {
+    position: relative; width: 100%; height: 75vh;
+    overflow: hidden; background: var(--bg-2);
+  }
+  .scene-premise-clip .clip-frame video {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+  .scene-premise-clip .premise-copy {
+    padding: 8vh 6vw 12vh;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .scene-premise-clip .premise-copy blockquote {
+    font-family: var(--font-d); font-style: italic; font-weight: 300;
+    font-size: clamp(1.8rem, 4.6vw, 3.4rem);
+    line-height: 1.2; max-width: 38ch; color: var(--bone);
+  }
+  .scene-premise-clip .premise-copy blockquote p { margin-bottom: 1.5rem; }
+  .scene-premise-clip .premise-copy blockquote p:last-child { margin-bottom: 0; }
+  .scene-premise-clip .premise-copy .premise-sub {
+    margin-top: 3.5rem; max-width: 52ch;
+    font-family: var(--font-b); font-size: clamp(1rem, 1.6vw, 1.15rem);
+    line-height: 1.65; color: var(--stone);
+  }
+
+  /* ══ Argument scene (text-only on darker bg) ══ */
+  .scene-argument {
+    flex-direction: column; justify-content: center;
+    padding: 14vh 6vw; background: var(--bg-2);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .scene-argument .folio { margin-bottom: 4rem; }
+  .scene-argument .body {
+    max-width: 60ch; margin: 0 auto;
+    font-family: var(--font-d); font-weight: 300;
+    font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.6; color: var(--stone);
+  }
+  .scene-argument .body p { margin-bottom: 1.4rem; }
+  .scene-argument .body p:last-child { margin-bottom: 0; }
+  .scene-argument .body em {
+    font-style: italic; color: var(--bone); font-weight: 300;
+  }
+  .scene-argument .body em.accent { color: var(--cognac); font-weight: 400; }
+  .scene-argument .body .lede,
+  .scene-argument .body .punchline {
+    font-style: italic; color: var(--bone);
+    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+    line-height: 1.4;
+  }
+  .scene-argument .body .punchline {
+    margin-top: 2.5rem; padding-top: 2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ══ Testimonial scene (image right + text left) ══ */
+  .scene-testimonial {
+    flex-direction: column; padding: 14vh 6vw;
+  }
+  .scene-testimonial .folio { margin-bottom: 4rem; }
+  .scene-testimonial .testimonial-grid {
+    display: grid; grid-template-columns: 3fr 2fr;
+    gap: 5vw; align-items: center;
+  }
+  .scene-testimonial .testimonial-body {
+    font-family: var(--font-d); font-style: italic; font-weight: 300;
+    font-size: clamp(1.15rem, 1.7vw, 1.35rem);
+    line-height: 1.6; color: var(--bone);
+  }
+  .scene-testimonial .testimonial-body p { margin-bottom: 1.2rem; }
+  .scene-testimonial .testimonial-body em {
+    font-style: italic; font-weight: 500; color: var(--cognac);
+  }
+  .scene-testimonial .testimonial-body strong {
+    font-style: normal; font-weight: 500; color: var(--cognac);
+  }
+  .scene-testimonial .attribution {
+    margin-top: 2rem; padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.92rem; color: var(--stone);
+    font-family: var(--font-b); font-style: normal;
+  }
+  .scene-testimonial .attribution strong {
+    color: var(--bone); font-weight: 500; font-family: var(--font-b);
+  }
+  .scene-testimonial .testimonial-image {
+    width: 100%; aspect-ratio: 1139/2000;
+    background: var(--bg-3); position: relative; overflow: hidden;
+  }
+  .scene-testimonial .testimonial-image img {
+    width: 100%; height: 100%; object-fit: cover;
+  }
+
+  /* ══ Proof strip (clients, credentials, one move from the top) ══ */
+  section.scene.scene-proof {
+    min-height: auto; flex-direction: column;
+    padding: 10vh 6vw; background: var(--bg-2);
+    border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  }
+  .scene-proof .folio { margin-bottom: 3rem; }
+  .logo-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 3rem 3.5rem; align-items: center; justify-items: center;
+    padding-bottom: 3rem; border-bottom: 1px solid var(--line);
+  }
+  .logo-cell {
+    width: 100%; max-width: 150px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-cell img {
+    max-height: 48px; max-width: 100%;
+    width: auto; height: auto; object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: 0.7; transition: opacity 0.4s ease;
+  }
+  .logo-cell img:hover { opacity: 1; }
+  .proof-lines {
+    margin-top: 3rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5vw;
+  }
+  .proof-lines p {
+    font-family: var(--font-b); font-size: 0.98rem;
+    color: var(--stone); line-height: 1.7; max-width: 46ch;
+  }
+  .proof-lines p strong {
+    color: var(--bone); font-weight: 500; display: block; margin-bottom: 0.3rem;
+  }
+  .proof-lines a {
+    color: var(--cognac); text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 1px; transition: border-color 0.3s;
+  }
+  .proof-lines a:hover { border-color: var(--cognac); }
+
+  /* ══ Programme tiles scene ══ */
+  .scene-tiles {
+    flex-direction: column; padding: 14vh 6vw;
+    background: var(--bg-2); border-top: 1px solid var(--line);
+  }
+  .scene-tiles .folio { margin-bottom: 2rem; }
+  .scene-tiles h2 {
+    font-family: var(--font-d); font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.15; max-width: 18ch; margin-bottom: 6vh;
+  }
+  .scene-tiles h2 em { font-style: italic; color: var(--cognac); font-weight: 400; }
+  .tiles-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem;
+  }
+  .tiles-grid.pair { grid-template-columns: repeat(2, 1fr); }
+  .tiles-grid.pair + .tiles-group { margin-top: 5vh; }
+  .tiles-group {
+    font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--cognac); font-weight: 600; margin-bottom: 2rem;
+  }
+  .tile {
+    display: flex; flex-direction: column; gap: 1.5rem;
+    text-decoration: none; color: inherit;
+    padding-bottom: 2rem;
+    transition: transform 0.4s ease;
+  }
+  .tile:hover { transform: translateY(-4px); }
+  /* Tiles share one ratio; 2:1 balances the 1.78 and 2.17 photos (≤11% crop) */
+  .tile .tile-image {
+    width: 100%; aspect-ratio: 2/1;
+    background: var(--bg-3); overflow: hidden; position: relative;
+  }
+  .tile .tile-image img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: opacity 0.4s ease; opacity: 0.85;
+  }
+  .tile:hover .tile-image img { opacity: 1; }
+  .tile h3 {
+    font-family: var(--font-d); font-weight: 400;
+    font-size: clamp(1.6rem, 2.4vw, 2.1rem);
+    line-height: 1.1; color: var(--bone);
+  }
+  .tile .tile-desc {
+    font-family: var(--font-d); font-style: italic; font-weight: 300;
+    font-size: 1.05rem; line-height: 1.5; color: var(--stone);
+    max-width: 28ch;
+  }
+  .tile .tile-price {
+    margin-top: 0.7rem; font-size: 0.72rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--cognac);
+  }
+  .tile .tile-link {
+    margin-top: auto; padding-top: 1rem;
+    font-size: 0.7rem; letter-spacing: 0.24em; text-transform: uppercase;
+    color: var(--cognac); font-weight: 600;
+  }
+  .tile .tile-link::after {
+    content: ' →'; transition: margin-left 0.3s;
+  }
+  .tile:hover .tile-link::after { margin-left: 0.3em; }
+
+  /* ══ Invitation scene (closing) ══ */
+  .scene-invitation {
+    flex-direction: column; padding: 0;
+    background: var(--bg);
+  }
+  .scene-invitation .clip-frame {
+    position: relative; width: 100%; height: 45vh;
+    overflow: hidden; background: #0A0A0C;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .scene-invitation .clip-frame video {
+    height: 100%; max-width: 100%; width: auto;
+  }
+  .scene-invitation .invitation-copy {
+    padding: 10vh 6vw 14vh;
+    text-align: center;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .scene-invitation .invitation-copy .folio { margin-bottom: 3rem; }
+  .scene-invitation .invitation-copy .lede {
+    font-family: var(--font-d); font-weight: 300;
+    font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+    line-height: 1.25; max-width: 24ch; margin-bottom: 1.5rem;
+    color: var(--bone);
+  }
+  .scene-invitation .invitation-copy .lede em {
+    font-style: italic; color: var(--bone); font-weight: 300;
+  }
+  .scene-invitation .invitation-copy .sub {
+    font-family: var(--font-d); font-style: italic; font-weight: 300;
+    font-size: 1.25rem; color: var(--stone); margin-bottom: 4rem;
+    max-width: 36ch;
+  }
+
+  /* ─── Buttons (cross-page) ─── */
+  .button {
+    display: inline-block; padding: 1.1rem 2.6rem;
+    background: var(--cognac); color: var(--bg);
+    font-family: var(--font-b); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    border: none; border-radius: 2px; cursor: pointer;
+    text-decoration: none; transition: all 0.4s ease;
+  }
+  .button:hover { background: var(--cognac-2); transform: translateY(-2px); }
+  .button.ghost {
+    background: transparent; color: var(--cognac);
+    border: 1px solid var(--line-strong);
+  }
+  .button.ghost:hover {
+    background: rgba(200,149,108,0.08); border-color: var(--cognac);
+  }
+
+  /* ─── Asset placeholders (Part 7B) ─── */
+  .video-placeholder, .image-placeholder {
+    width: 100%; height: 100%;
+    background: #1A1A20;
+    border: 1px dashed var(--cognac);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cognac);
+    font-family: var(--font-b); font-size: 0.85rem;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    text-align: center; padding: 1rem;
+  }
+  .video-placeholder::before { content: 'Video: '; opacity: 0.6; margin-right: 0.4em; }
+  .image-placeholder::before { content: 'Image: '; opacity: 0.6; margin-right: 0.4em; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--bg); padding: 4rem 6vw 3rem;
+    border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem;
+  }
+  footer .brand { font-family: var(--font-d); font-size: 1.4rem; font-weight: 500; }
+  footer .brand span { color: var(--cognac); }
+  footer .tag { font-family: var(--font-d); font-style: italic; color: var(--stone); margin-top: 1rem; font-size: 1rem; }
+  footer .col h4 {
+    font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--cognac); font-weight: 600; margin-bottom: 1.2rem;
+  }
+  footer .col a {
+    display: block; color: var(--stone); font-size: 0.88rem;
+    text-decoration: none; padding: 0.4rem 0; transition: color 0.3s;
+  }
+  footer .col a:hover { color: var(--cognac); }
+  footer .fine {
+    grid-column: 1 / -1; padding-top: 3rem; margin-top: 2rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--ash);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  }
+  footer .fine .signoff {
+    font-family: var(--font-d); font-style: italic;
+    text-transform: none; letter-spacing: 0; color: var(--stone);
+    font-size: 0.9rem;
+  }
+
+  /* ── Mobile ── */
+  @media (max-width: 900px) {
+    nav.top { padding: 1rem 5vw; }
+    nav.top ul { gap: 1rem; }
+    nav.top ul li:nth-child(1) { display: none; }
+    nav.top .has-dropdown > a::after { display: none; }
+    nav.top .dropdown { display: none; }
+    section.scene { padding: 12vh 6vw; }
+
+    .scene-premise-clip .clip-frame { height: 60vh; }
+    .scene-clip .clip-frame { aspect-ratio: 16/9; max-height: 60vh; }
+    .scene-clip .clip-copy { padding: 8vh 6vw; }
+    .scene-argument { padding: 10vh 6vw; }
+
+    .scene-testimonial .testimonial-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .scene-testimonial .testimonial-image { order: -1; aspect-ratio: 1139/2000; max-height: 70vh; }
+
+    .logo-grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem; }
+    .logo-cell { max-width: 130px; height: 42px; }
+    .logo-cell img { max-height: 42px; }
+    .proof-lines { grid-template-columns: 1fr; gap: 2rem; }
+
+    .tiles-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .tiles-grid.pair { grid-template-columns: 1fr; }
+    .tile .tile-image { aspect-ratio: 2/1; }
+
+    .scene-invitation .clip-frame { height: 35vh; }
+    .scene-invitation .invitation-copy { padding: 8vh 6vw 10vh; }
+
+    footer { grid-template-columns: 1fr; gap: 2.5rem; }
+    footer .fine { flex-direction: column; gap: 0.8rem; align-items: flex-start; }
+  }
+
+  /* Narrow phones: keep the wordmark on one line and the CTA on screen */
+  @media (max-width: 600px) {
+    nav.top { padding: 0.9rem 5vw; gap: 0.8rem; }
+    nav.top .brand { font-size: 0.95rem; white-space: nowrap; }
+    nav.top ul { gap: 0.9rem; flex-shrink: 0; }
+    nav.top ul li:nth-child(3) { display: none; }
+    nav.top ul a { font-size: 0.62rem; letter-spacing: 0.14em; }
+    nav.top ul a.cta { padding: 0.55rem 0.9rem; }
+  }
+
+  .book-note{margin-top:1.1rem;font-family:var(--font-d);font-style:italic;font-weight:300;font-size:1rem;line-height:1.6;color:var(--stone);}
+  
+  .practicals{
+    margin-top:2.4rem;display:grid;gap:1.1rem;max-width:52ch;
+    border-top:1px solid var(--line);padding-top:1.6rem;
+  }
+  .practicals div{font-size:0.95rem;line-height:1.6;color:var(--stone);}
+  .practicals a{color:var(--cognac);text-underline-offset:3px;}
+  .practicals span{
+    display:block;font-family:var(--font-d);font-size:0.68rem;
+    letter-spacing:0.18em;text-transform:uppercase;color:var(--ash);
+    margin-bottom:0.25rem;
+  }
+  
+  /* Each voice is its own quote and attribution, so the column fills the
+     height of the portrait beside it and nobody is quoted anonymously. */
+  .scene-testimonial .testimonial-body .attribution + p { margin-top: 2.6rem; }
+  </style>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="icon" type="image/png" href="/favicon.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<!-- Organization schema, generated by scripts/build.mjs from data/entity.json -->
+<!-- entity-ld:start -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://catalystgrowthcoach.co.uk/#organization",
+      "name": "Catalyst Growth Coaching",
+      "url": "https://catalystgrowthcoach.co.uk/",
+      "logo": "https://catalystgrowthcoach.co.uk/apple-touch-icon.png",
+      "description": "John Obidipe's executive coaching practice, based in Milton Keynes, England. Strategic thinking, out loud, at a whiteboard, for senior leaders, founders and owner-managers.",
+      "email": "coach@catalystgrowthcoach.co.uk",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Milton Keynes",
+        "addressRegion": "England",
+        "addressCountry": "GB"
+      },
+      "founder": {
+        "@id": "https://catalystgrowthcoach.co.uk/about#john-obidipe"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/johnobidipe"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://catalystgrowthcoach.co.uk/about#john-obidipe",
+      "name": "John Obidipe",
+      "jobTitle": "Founder, Catalyst Growth Coaching",
+      "url": "https://catalystgrowthcoach.co.uk/about",
+      "image": "https://catalystgrowthcoach.co.uk/images/img-1995.jpg",
+      "worksFor": {
+        "@id": "https://catalystgrowthcoach.co.uk/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/johnobidipe"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://catalystgrowthcoach.co.uk/#website",
+      "url": "https://catalystgrowthcoach.co.uk/",
+      "name": "Catalyst Growth Coaching",
+      "inLanguage": "en-GB",
+      "publisher": {
+        "@id": "https://catalystgrowthcoach.co.uk/#organization"
+      }
+    }
+  ]
+}
+</script>
+<!-- entity-ld:end -->
+<style>
+.wob { padding: 12vh 6vw; border-top: 1px solid rgba(255,255,255,.08); }
+.wob:first-child { padding-top: 16vh; }
+.wob .label-opt { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--cognac); margin-bottom: 1rem; }
+.wob h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(2rem,3.4vw,2.8rem); color: var(--bone); margin: 0 0 1rem; }
+.wob .lead { color: var(--stone); max-width: 56ch; font-size: 1.05rem; line-height: 1.7; margin-bottom: 3rem; }
+.wob-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.6rem; }
+.wob-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; border-radius: 3px; }
+.wob-card h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 1.35rem; color: var(--bone); margin: 1.1rem 0 .4rem; line-height: 1.3; }
+.wob-card p { color: var(--stone); font-size: .95rem; line-height: 1.6; margin: 0; }
+@media (max-width: 760px) { .wob-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="top">
+  <a class="brand" href="/"><span>Catalyst</span> Growth Coaching</a>
+  <ul>
+    <li><a href="/about">About</a></li>
+    <li class="has-dropdown">
+      <a href="#programmes">Programmes</a>
+      <ul class="dropdown">
+        <li><a href="/leadstrong">LeadStrong</a></li>
+        <li><a href="/teamstrong">TeamStrong</a></li>
+        <li><a href="/board/one-to-one">at.theboard one-to-one</a></li>
+        <li><a href="/board">at.theboard circles</a></li>
+      </ul>
+    </li>
+    <li><a href="/in-practice">In Practice</a></li>
+    <li><a href="/contact" class="cta">Contact</a></li>
+  </ul>
+</nav>
+<main><section class="wob" id="a"><div class="label-opt">Option A · Warm cream</div><h2>What goes on the board</h2><p class="lead">Whatever you bring, it goes up on the board and we work it through until you know what to do. These are the things leaders bring most often.</p><div class="wob-grid"><div class="wob-card"><img src="/images/mock/warm-timeline.jpg" alt=""><h3>How did we get here, and where are we really going?</h3><p>A timeline of what has happened so far, and what you want to happen next.</p></div>
+<div class="wob-card"><img src="/images/mock/warm-org-chart.jpg" alt=""><h3>Who should sit where?</h3><p>Your organisation chart now, and how you want it to look.</p></div>
+<div class="wob-card"><img src="/images/mock/warm-message.jpg" alt=""><h3>How do I take people on this journey?</h3><p>The message for a change you want to make.</p></div>
+<div class="wob-card"><img src="/images/mock/warm-team.jpg" alt=""><h3>What team do I need for the future?</h3><p>Building your leadership team.</p></div>
+<div class="wob-card"><img src="/images/mock/warm-develop.jpg" alt=""><h3>How do I grow the team I have, with all its challenges?</h3><p>How to develop each of your leaders.</p></div>
+<div class="wob-card"><img src="/images/mock/warm-in-sync.jpg" alt=""><h3>How do I get my leaders pulling the same way?</h3><p>Getting your leaders working in sync.</p></div></div></section><section class="wob" id="b"><div class="label-opt">Option B · Warm cream with your copper accent</div><h2>What goes on the board</h2><p class="lead">Whatever you bring, it goes up on the board and we work it through until you know what to do. These are the things leaders bring most often.</p><div class="wob-grid"><div class="wob-card"><img src="/images/mock/copper-timeline.jpg" alt=""><h3>How did we get here, and where are we really going?</h3><p>A timeline of what has happened so far, and what you want to happen next.</p></div>
+<div class="wob-card"><img src="/images/mock/copper-org-chart.jpg" alt=""><h3>Who should sit where?</h3><p>Your organisation chart now, and how you want it to look.</p></div>
+<div class="wob-card"><img src="/images/mock/copper-message.jpg" alt=""><h3>How do I take people on this journey?</h3><p>The message for a change you want to make.</p></div>
+<div class="wob-card"><img src="/images/mock/copper-team.jpg" alt=""><h3>What team do I need for the future?</h3><p>Building your leadership team.</p></div>
+<div class="wob-card"><img src="/images/mock/copper-develop.jpg" alt=""><h3>How do I grow the team I have, with all its challenges?</h3><p>How to develop each of your leaders.</p></div>
+<div class="wob-card"><img src="/images/mock/copper-in-sync.jpg" alt=""><h3>How do I get my leaders pulling the same way?</h3><p>Getting your leaders working in sync.</p></div></div></section><section class="wob" id="c"><div class="label-opt">Option C · Dark board</div><h2>What goes on the board</h2><p class="lead">Whatever you bring, it goes up on the board and we work it through until you know what to do. These are the things leaders bring most often.</p><div class="wob-grid"><div class="wob-card"><img src="/images/mock/dark-timeline.jpg" alt=""><h3>How did we get here, and where are we really going?</h3><p>A timeline of what has happened so far, and what you want to happen next.</p></div>
+<div class="wob-card"><img src="/images/mock/dark-org-chart.jpg" alt=""><h3>Who should sit where?</h3><p>Your organisation chart now, and how you want it to look.</p></div>
+<div class="wob-card"><img src="/images/mock/dark-message.jpg" alt=""><h3>How do I take people on this journey?</h3><p>The message for a change you want to make.</p></div>
+<div class="wob-card"><img src="/images/mock/dark-team.jpg" alt=""><h3>What team do I need for the future?</h3><p>Building your leadership team.</p></div>
+<div class="wob-card"><img src="/images/mock/dark-develop.jpg" alt=""><h3>How do I grow the team I have, with all its challenges?</h3><p>How to develop each of your leaders.</p></div>
+<div class="wob-card"><img src="/images/mock/dark-in-sync.jpg" alt=""><h3>How do I get my leaders pulling the same way?</h3><p>Getting your leaders working in sync.</p></div></div></section></main>
+<footer>
+  <div>
+    <div class="brand"><span>Catalyst</span> Growth Coaching</div>
+  </div>
+  <div class="col">
+    <h4>Programmes</h4>
+    <a href="/leadstrong">LeadStrong</a>
+    <a href="/teamstrong">TeamStrong</a>
+    <a href="/board/one-to-one">at.theboard one-to-one</a>
+    <a href="/board">at.theboard circles</a>
+  </div>
+  <div class="col">
+    <h4>Read</h4>
+    <a href="/about">About John</a>
+    <a href="/in-practice">In Practice</a>
+    <a href="/going-further">Going Further</a>
+    <a href="/contact">Contact</a>
+  </div>
+  <div class="fine">
+    <span>© 2026 Catalyst Growth Coaching, London and Milton Keynes · Est. 2020</span>
+  </div>
+</footer>
+
+<script src="/main.js"></script>
+</body>
+</html>
