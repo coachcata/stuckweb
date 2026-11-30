@@ -113,6 +113,8 @@ If after the Whiteboard Session this is not the right fit, I will say so and poi
 
 ## Where the one-to-one can lead
 
+Three ways to keep going after six months: the circles, succession planning for your second in command, and TeamStrong for your whole team.
+
 ### The circles
 
 For men who want to keep pushing after six months: a circle of five owner-managers who meet twice a month for twelve months, with a turn at the whiteboard every month.

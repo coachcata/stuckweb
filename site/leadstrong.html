@@ -631,6 +631,16 @@
   .board-prompts .bp-boards img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; display: block; border-radius: 2px; }
   .board-prompts .bp-more { color: var(--stone); font-size: .95rem; line-height: 1.6; margin: 0; }
   @media (max-width: 760px) { .board-prompts ul { grid-template-columns: 1fr; } .board-prompts .bp-boards { grid-template-columns: repeat(3, 1fr); } }
+
+  /* ─── Read more ─── */
+  details.more { margin-top: 1.2rem; }
+  details.more > summary { cursor: pointer; list-style: none; display: inline-block; color: var(--cognac); font-size: .95rem; border-bottom: 1px solid currentColor; }
+  details.more > summary::-webkit-details-marker { display: none; }
+  details.more > summary::after { content: " +"; }
+  details.more[open] > summary::after { content: " \2212"; }
+  details.more[open] > summary { margin-bottom: 1.6rem; }
+  .lenses-sum { color: var(--stone); max-width: 60ch; font-size: 1.05rem; line-height: 1.7; margin: 1.4rem 0 0; }
+  .scene-lenses details.more { width: 100%; }
 </style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
@@ -846,6 +856,8 @@
     <h2>Three frames the work moves through.</h2>
   </div>
 
+  <p class="lenses-sum">The bigger picture, your CliftonStrengths profile and your FITT16 profile. Each one changes the question we ask at the board.</p>
+  <details class="more"><summary>How each lens is used</summary>
   <div class="lenses-grid">
     <div class="lens">
       <span class="num">i.</span>
@@ -863,6 +875,7 @@
       <p class="detail">A 16-archetype model built from your CliftonStrengths Full 34. It maps the <em>drive</em> underneath the strengths, so the strategy fits the leader, not just the role.</p>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- ════ SCENE 07, What puts senior leaders off coaching ════ -->
@@ -888,7 +901,7 @@
   <div class="folio">08 · <span>If your organisation is paying</span></div>
   <div class="pack-body">
     <p>Some leaders come to this on their own account. Others are sent, sometimes because somebody has decided they are the problem, and in my experience the person seen as the problem is usually the one least able to show what they actually intend, beyond how it comes across. Either way, the work is the same and the outcomes are yours.</p>
-    <p>Where it helps, and only where it helps, I will do a three-way conversation with your line manager at the start and at the end, so the outcomes you set match what the organisation is expecting of you. For a president, a CEO or a leader paying their own way, there is no third party, no sponsor report and nobody to report to but you.</p>
+    <details class="more"><summary>Involving your line manager</summary><p>Where it helps, and only where it helps, I will do a three-way conversation with your line manager at the start and at the end, so the outcomes you set match what the organisation is expecting of you. For a president, a CEO or a leader paying their own way, there is no third party, no sponsor report and nobody to report to but you.</p></details>
     <p>What is said in the room stays in the room. I will say that to you in the first hour, in person, rather than hand you a clause.</p>
   </div>
   <div class="pack-figure"><video autoplay muted loop playsinline preload="metadata" aria-label="Wide view of a whiteboard session in progress"><source src="/videos/session-wide.mp4" type="video/mp4"></video></div>
