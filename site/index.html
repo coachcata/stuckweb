@@ -562,7 +562,19 @@
   /* Each voice is its own quote and attribution, so the column fills the
      height of the portrait beside it and nobody is quoted anonymously. */
   .scene-testimonial .testimonial-body .attribution + p { margin-top: 2.6rem; }
-  </style>
+  
+  /* ─── What goes on the board ─── */
+  section.scene.scene-board { display: block; border-top: 1px solid rgba(255,255,255,.06); }
+  .scene-board h2 { font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(2rem,3.4vw,2.8rem); color: var(--bone); margin: 1.2rem 0 1rem; line-height: 1.2; }
+  .scene-board .lead { color: var(--stone); max-width: 56ch; font-size: 1.05rem; line-height: 1.7; margin: 0 0 3rem; }
+  .board-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem 1.6rem; }
+  .board-card img { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; display: block; border-radius: 3px; }
+  .board-card h3 { font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; font-size: 1.35rem; color: var(--bone); margin: 1.1rem 0 .4rem; line-height: 1.3; }
+  .board-card p { color: var(--stone); font-size: .95rem; line-height: 1.6; margin: 0; }
+  .scene-board .board-more { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.45rem; color: var(--bone); margin: 3rem 0 0; max-width: 60ch; }
+  @media (max-width: 900px) { .board-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .board-grid { grid-template-columns: 1fr; } }
+</style>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -718,9 +730,25 @@
   </div>
 </section>
 
+<!-- ════ SCENE 04b, On The Board ════ -->
+<section class="scene scene-board" id="on-the-board">
+  <div class="folio">04 · <span>On The Board</span></div>
+  <h2>What goes on the <em>board</em></h2>
+  <p class="lead">Whatever you bring, it goes up on the board and we work it through until you know what to do. These are the things leaders bring most often.</p>
+  <div class="board-grid">
+    <div class="board-card"><img src="/images/board/timeline.jpg" alt="Whiteboard timeline showing past events and future plans" loading="lazy" width="1200" height="750"><h3>How did we get here, and where are we really going?</h3><p>A timeline of what has happened so far, and what you want to happen next.</p></div>
+    <div class="board-card"><img src="/images/board/org-chart.jpg" alt="Whiteboard showing a current and future organisation chart" loading="lazy" width="1200" height="750"><h3>Who should sit where?</h3><p>Your organisation chart now, and how you want it to look.</p></div>
+    <div class="board-card"><img src="/images/board/message.jpg" alt="Whiteboard mapping the message for a change" loading="lazy" width="1200" height="750"><h3>How do I take people on this journey?</h3><p>The message for a change you want to make.</p></div>
+    <div class="board-card"><img src="/images/board/team.jpg" alt="Whiteboard sketch of a future leadership team" loading="lazy" width="1200" height="750"><h3>What team do I need for the future?</h3><p>Building your leadership team.</p></div>
+    <div class="board-card"><img src="/images/board/develop.jpg" alt="Whiteboard plan for developing each leader" loading="lazy" width="1200" height="750"><h3>How do I grow the team I have, with all its challenges?</h3><p>How to develop each of your leaders.</p></div>
+    <div class="board-card"><img src="/images/board/in-sync.jpg" alt="Whiteboard showing leaders aligned behind one direction" loading="lazy" width="1200" height="750"><h3>How do I get my leaders pulling the same way?</h3><p>Getting your leaders working in sync.</p></div>
+  </div>
+  <p class="board-more">And much more. Whatever is needed to get a better perspective on the situation you bring.</p>
+</section>
+
 <!-- ════ SCENE 05, In Their Words ════ -->
 <section class="scene scene-testimonial">
-  <div class="folio">04 · <span>In Their Words</span></div>
+  <div class="folio">05 · <span>In Their Words</span></div>
   <div class="testimonial-grid">
     <div class="testimonial-body">
       <p><em>Working with John has been transformative. I came in overwhelmed and stuck; I left with a clear structure for how I lead and make <strong>decisions</strong> under pressure.</em></p>
@@ -762,7 +790,7 @@
 
 <!-- SCENE 06, The Programmes -->
 <section class="scene scene-tiles" id="programmes">
-  <div class="folio">05 · <span>The Programmes</span></div>
+  <div class="folio">06 · <span>The Programmes</span></div>
   <h2>Two kinds of leader. Same <em>practice</em>.</h2>
 
   <div class="tiles-group">For corporate leaders</div>
@@ -821,7 +849,7 @@
   </div>
 
   <div class="invitation-copy">
-    <div class="folio">06 · <span>The Invitation</span></div>
+    <div class="folio">07 · <span>The Invitation</span></div>
     <p class="lede"><em>The fastest way to know if this is for you is to be at the board for an hour.</em></p>
     <p class="sub"><em>You'll know whether the practice fits you.</em></p>
     <a href="https://portal.catalystgrowthcoach.co.uk/public/appointment-scheduler/6045bde2cbf031000aba1a55/schedule" class="button">Book a free Whiteboard Session</a>
