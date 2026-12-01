@@ -60,6 +60,17 @@ Each session starts with whatever is live for you that week, whether that is a q
 
 I ask questions first. Often the answer is already in your thinking, and when it isn't, I'll help you get to it. When it helps, I give you my honest view as well. Most sessions run online, with the whiteboard shared live on your screen. Join from your laptop, wherever you are that week, and after each session you get a copy of the finished board. In person works too.
 
+Questions leaders bring to the board
+
+- How did we get here, and where are we really going?
+- Two strong options: which way do we go?
+- Double down, or do something different?
+- Who should sit where?
+- How do I take people on this journey?
+- What team do I need for the future, and how do I grow the one I have?
+
+And much more. Whatever is needed to get a better perspective on the situation you bring.
+
 ## Senior leaders at Convatec, Urgo and Becton Dickinson
 
 I work with directors and vice presidents across three of the sector’s leading medtech companies, in the UK, Europe and internationally. I understand the pressures of the role: targets set a long way from where the work happens, hospitals and health systems asking for more value, and a career that depends on how you are seen as much as what you deliver.
