@@ -34,6 +34,17 @@ For owners of businesses with roughly 5 to 25 staff and £250k to £5m turnover,
 
 Each session runs for 90 minutes.
 
+Questions owners bring to the board
+
+- How did we get here, and where are we really going?
+- Two strong options: which way do we go?
+- Double down, or do something different?
+- Who should sit where?
+- How do I take people on this journey?
+- What team do I need for the future, and how do I grow the one I have?
+
+And much more. Whatever is needed to get a better perspective on the situation you bring.
+
 ### Everything goes up (Your call)
 
 Whatever is live that fortnight: a hire, a price, a client, a plan you keep putting off. All of it, so nothing stays in your head.
@@ -101,6 +112,8 @@ One hour is enough to know whether this is for you.
 If after the Whiteboard Session this is not the right fit, I will say so and point you somewhere better.
 
 ## Where the one-to-one can lead
+
+Three ways to keep going after six months: the circles, succession planning for your second in command, and TeamStrong for your whole team.
 
 ### The circles
 

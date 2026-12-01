@@ -1,5 +1,7 @@
 <!-- canonical: https://catalystgrowthcoach.co.uk/mdsdir -->
 
+Are you a vice president? [See the page for VPs →](https://catalystgrowthcoach.co.uk/mdsvp)
+
 # You deliver results every year. You want to be known for where the business goes next.
 
 One-to-one coaching at an online whiteboard for directors in medtech who are working towards vice president. I currently work with senior leaders at Convatec, Urgo and Becton Dickinson.
@@ -58,25 +60,18 @@ I tell you plainly, and kindly, how you come across , including when you are the
 
 Each session starts with whatever is live for you that week, whether that is a quarterly review, a manager who keeps escalating, a key customer under pressure or the case you are building for promotion. It all goes up on the whiteboard, and we work through each issue until you leave with decisions made and actions agreed. At the next session we check every one, so nothing slips.
 
-I ask questions first. Often the answer is already in your thinking, and when it isn't, I'll help you get to it. When it helps, I give you my honest view as well. Most sessions run online, with the whiteboard shared live on your screen. In person works too.
+I ask questions first. Often the answer is already in your thinking, and when it isn't, I'll help you get to it. When it helps, I give you my honest view as well. Most sessions run online, with the whiteboard shared live on your screen. Join from your laptop, wherever you are that week, and after each session you get a copy of the finished board. In person works too.
 
-## The online whiteboard
+Questions leaders bring to the board
 
-### Join from your laptop.
+- How did we get here, and where are we really going?
+- Two strong options: which way do we go?
+- Double down, or do something different?
+- Who should sit where?
+- How do I take people on this journey?
+- What team do I need for the future, and how do I grow the one I have?
 
-A video call from wherever you are that week: the office, a hotel, between meetings or across time zones.
-
-### The board, shared live.
-
-I write on the whiteboard as you talk, shared live on your screen, so you see the whole of it take shape.
-
-### Decisions before we finish.
-
-Every session still ends with decisions made and actions agreed, on the board and checked next time.
-
-### You keep the board.
-
-After each session you get a copy of the finished board, so the thinking does not stay in the call.
+And much more. Whatever is needed to get a better perspective on the situation you bring.
 
 ## Senior leaders at Convatec, Urgo and Becton Dickinson
 
