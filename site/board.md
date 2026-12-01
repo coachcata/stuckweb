@@ -2,7 +2,15 @@
 
 # A men’s business group for owner-managers in Milton Keynes
 
-at.theboard circles is a men’s business group in Milton Keynes for owners running businesses of roughly £250k to £5m with five to twenty-five staff. Five men form a circle and stay together for twelve months. Once a month the circle meets in person at the Shire Retreat for a walk and a half day at the whiteboard, and a fortnight later it meets online for ninety minutes. Every man’s challenge goes on the whiteboard every month, and every man leaves with what he said he would do written up in his own hand, with a date against it. The year is built to change the business: more profit and more of it to you, turnover past where you have stalled, sales that do not all run through you, and a business that needs you less. It is run by John Obidipe of Catalyst Growth Coaching.
+## How the month runs
+
+at.theboard circles is a men’s business group in Milton Keynes for owners of £250k to £5m businesses with five to twenty-five staff.
+
+- **Once a month:** a walk and a half day at the whiteboard, at the Shire Retreat.
+- **A fortnight later:** ninety minutes online.
+- **Every month:** your challenge goes on the board. You leave with what you said you’d do, in your own hand, with a date against it.
+
+The year is built to change the business: more profit, more of it to you, and a business that needs you less.
 
 ## What you turn up to
 
