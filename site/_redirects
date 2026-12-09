@@ -40,3 +40,10 @@ http://www.catalystgrowthcoach.co.uk/*   https://catalystgrowthcoach.co.uk/:spla
 # at.theboard one-to-one, served flat beside board.html like the TeamStrong pages.
 /board/one-to-one       /board-one-to-one.html  200
 /board/one-to-one.md    /board-one-to-one.md    200
+
+# Instagram ad landing pages (noindex). Flat files like the pages above.
+/board/start              /board-start.html             200
+/board/one-to-one/start   /board-one-to-one-start.html  200
+
+# Privacy policy, linked from the ad landing pages' footers.
+/privacy                  /privacy.html                 200

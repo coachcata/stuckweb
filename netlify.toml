@@ -202,6 +202,23 @@
   to = "/board-one-to-one.md"
   status = 200
 
+# Instagram ad landing pages (noindex). Mirrored in _redirects.
+[[redirects]]
+  from = "/board/start"
+  to = "/board-start.html"
+  status = 200
+
+[[redirects]]
+  from = "/board/one-to-one/start"
+  to = "/board-one-to-one-start.html"
+  status = 200
+
+# Privacy policy, linked from the ad landing pages' footers. Mirrored in _redirects.
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy.html"
+  status = 200
+
 # Security headers on every response. Mirrored in _headers.
 # No CSP yet: pages carry inline scripts and load Google Fonts, so a useful
 # policy needs per-page nonces or hashes first. HSTS deliberately omits
