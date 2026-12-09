@@ -434,7 +434,7 @@ PAGES["board-one-to-one.html"] = (html) => {
 // Every other public page carries the Catalyst Organization and nothing else.
 const ORG_ONLY = [
   "about.html", "in-practice.html",
-  "going-further.html", "contact.html", "growth-audit/index.html",
+  "going-further.html", "contact.html", "privacy.html", "growth-audit/index.html",
   "fluency/numbers/index.html", "fluency/ai/index.html",
 ];
 for (const f of ORG_ONLY) PAGES[f] = () => [catalystOrg()];
