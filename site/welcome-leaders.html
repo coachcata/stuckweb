@@ -89,6 +89,7 @@ a.sess:hover,a.sess:focus-visible{border-color:var(--acc);transform:translateY(-
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+[hidden]{display:none!important}
 .field:focus-visible{outline:none}
 .lab{display:block;font-size:14px;color:var(--mute);margin:6px 0 0}
 .field+.lab{margin-top:4px}
@@ -135,7 +136,7 @@ h1,h2{font-style:italic;font-weight:300}
 <div class="bgwrap"><svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16131c"/><stop offset="1" stop-color="#07060a"/></linearGradient><radialGradient id="lamp" cx=".55" cy=".3" r=".6"><stop offset="0" stop-color="#3a3346"/><stop offset="1" stop-color="#0d0b12"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter></defs><rect width="1600" height="1000" fill="url(#lamp)"/><rect y="690" width="1600" height="310" fill="url(#fl)"/><g filter="url(#soft)"><rect x="430" y="150" width="820" height="480" rx="6" fill="#4a4556" stroke="#5c566a" stroke-width="10"/><rect x="470" y="630" width="740" height="14" fill="#3a3544"/><g fill="none" stroke-linecap="round" stroke-width="7" opacity=".85"><path d="M520 240c60-20 140-18 210 0" stroke="#c8956c"/><path d="M520 300h170M520 340h120M520 380h150" stroke="#8d879a"/><circle cx="880" cy="320" r="78" stroke="#c8956c"/><path d="M760 320h40M960 320h80l-18-14M1040 320l-18 14" stroke="#8d879a"/><rect x="1060" y="270" width="140" height="100" rx="10" stroke="#8d879a"/><path d="M540 470c80 60 220 70 330 20s200-40 300 10" stroke="#d9587a" opacity=".7"/><path d="M540 560h110M700 560h150M900 560h90" stroke="#8d879a"/></g><g fill="#0b0a0f"><circle cx="1330" cy="300" r="36"/><path d="M1290 350c-30 10-46 40-50 90l-8 140h34l10 300h42l12-210 12 210h42l10-300h30l-8-150c-4-50-20-70-50-80z"/><path d="M1300 370l-90-40-6 18 84 52z"/></g><g fill="#050407"><path d="M560 600h230l-10 210H570z"/><rect x="545" y="800" width="270" height="34" rx="6"/><rect x="560" y="830" width="16" height="170"/><rect x="784" y="830" width="16" height="170"/><rect x="640" y="830" width="12" height="150"/><rect x="708" y="830" width="12" height="150"/></g><path d="M0 900h1600v100H0z" fill="#030205"/></g></svg></div>
 <div class="bar"><i id="bar"></i></div>
 <header><a class="mark" href="#" id="home">Catalyst Growth Coaching</a><button class="back" id="back" type="button">&larr; Back</button></header>
-<form name="welcome" data-netlify="true" hidden><input name="subject"><input name="flow"><input name="name"><input name="email"><input name="keep_in_touch"><input name="preferred_time"><input name="session_length"><input name="assessment"><textarea name="success"></textarea></form>
+<form name="welcome" data-netlify="true" hidden><input name="subject"><input name="flow"><input name="name"><input name="email"><input name="keep_in_touch"><input name="preferred_time"><input name="session_length"><input name="assessment"><input name="booked"><textarea name="success"></textarea></form>
 <main id="flow"><section class="step"><h1>Welcome. Your seat at the board is ready.</h1><blockquote class="note">I’m glad you’re here. These few minutes get everything ready, so that when we sit down together the time is all yours.<cite>John Obidipe</cite></blockquote><p>Picture yourself in that chair. Before we sit down together for the first time, there are five short questions, a look at how we’ll begin, and your strengths assessment. It takes about three minutes, and almost all of it is a tap.</p><div class="row"><button class="btn solid" data-next type="button">Take your seat</button></div></section><section class="step"><p class="kick">Question 1 of 5</p><h2>Who are we welcoming?</h2>
 <label class="lab" for="name">Your full name</label><input class="field" id="name" autocomplete="name" placeholder="Your full name" enterkeyhint="next">
 <label class="lab" for="email">Your email</label><input class="field" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" enterkeyhint="next">
@@ -144,7 +145,11 @@ h1,h2{font-style:italic;font-weight:300}
 <label class="lab" for="goal" style="position:absolute;left:-9999px">Your answer</label>
 <textarea class="goalbox" id="goal" placeholder="Tap the microphone and talk, or type here"></textarea>
 <div class="row"><button class="mic" id="mic" type="button"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Tap and speak</span></button><button class="btn solid" id="goalGo" type="button">Continue</button></div>
-<p class="hint"><button class="skip" id="goalSkip" type="button">Skip for now</button></p></section><section class="step"><h2>How our first two sessions work</h2><div class="road"><div><b>1</b><strong>The insight session <em>&middot; 90 minutes</em></strong><span>We go through your CliftonStrengths results together and look at what they say about the way you think, decide and lead.</span></div><div><b>2</b><strong>Applying the insight <em>&middot; 90 minutes</em></strong><span>You bring a real challenge from your work, and we use what you learned in the first session to decide how you’ll approach it.</span></div></div><div class="row"><button class="btn solid" data-next type="button">That makes sense</button></div></section><section class="step"><div class="conf"><strong>Confidential</strong><span>What you share with me stays between us. That holds even when your company is paying for the coaching.</span></div><h2>Your agreement and invoice</h2>
+<p class="hint"><button class="skip" id="goalSkip" type="button">Skip for now</button></p></section><section class="step"><h2>How our first two sessions work</h2><div class="road"><div><b>1</b><strong>The insight session <em>&middot; 90 minutes</em></strong><span>We go through your CliftonStrengths results together and look at what they say about the way you think, decide and lead.</span></div><div><b>2</b><strong>Applying the insight <em>&middot; 90 minutes</em></strong><span>You bring a real challenge from your work, and we use what you learned in the first session to decide how you’ll approach it.</span></div></div><div class="row"><button class="btn solid" data-next type="button">That makes sense</button></div></section><section class="step"><p class="kick">Your first session</p><h2>Book your insight session</h2>
+<p>Pick a day and time that suits you now, so it’s in both our diaries. It’s 90 minutes, and Dubsado will email you the details straight away.</p>
+<div class="row"><a class="btn solid" id="bookNow" href="https://portal.catalystgrowthcoach.co.uk/public/appointment-scheduler/60408c56e4d8cab6cad8184b/schedule" target="_blank" rel="noopener">Choose a time</a><button class="btn" type="button" id="bookLater">I’ll book later</button></div>
+<p class="hint">The booking opens in a new page. Come back here when you’re done.</p>
+<div class="row" id="bookedRow" hidden><button class="btn solid" type="button" id="booked">I’ve booked it, carry on</button></div></section><section class="step"><div class="conf"><strong>Confidential</strong><span>What you share with me stays between us. That holds even when your company is paying for the coaching.</span></div><h2>Your agreement and invoice</h2>
 <p>Here’s what your invoice covers. The agreement and invoice come by email from Dubsado. Please sign and pay before our first session, so the session is all yours. Can’t find the email? Check your junk folder, or reply to my text.</p>
 <dl class="sum"><div><dt>Programme</dt><dd data-k="Programme">One-to-one leadership coaching</dd></div><div><dt>Sessions</dt><dd data-k="Sessions">One a week</dd></div><div><dt>Price</dt><dd data-k="Price">£1,200 a month</dd></div><div><dt>Starts</dt><dd data-k="Starts">From your first session</dd></div><div><dt>Payment</dt><dd data-k="Payment">Up front, at the start of each month</dd></div></dl>
 <div class="row" style="margin-bottom:18px"><a class="btn" id="inv" href="#" target="_blank" rel="noopener">View and pay your invoice</a></div><p class="hint" id="invNote"></p>
@@ -156,12 +161,12 @@ h1,h2{font-style:italic;font-weight:300}
 <li><strong>Answer as you are,</strong> not as you think you should be at work.</li></ul>
 <div class="code" id="codeBox" hidden><span>Your access code</span><b id="codeVal"></b><button class="btn" type="button" id="codeCopy">Copy code</button></div>
 <div class="row"><a class="btn solid" id="gallup" href="https://my.gallup.com/_Home/RedeemAccessCode" target="_blank" rel="noopener">Open the assessment</a><button class="btn" type="button" id="later">I’ll do it later</button></div></section><section class="step"><h1>You’re all set<span class="fn2"></span>.</h1>
-<p>Your answers are with me. The last thing to do is book your first session.</p>
-<ul class="tips"><li><strong>Pick a time on the booking page.</strong> Dubsado will email you straight away with the date, time and how to join.</li>
+<p>Your answers are with me, and you’re ready for our first session.</p>
+<ul class="tips"><li><strong>Booked your insight session?</strong> Dubsado has emailed you the date, time and how to join. If not, use the booking page below.</li>
 <li><strong>Save the booking page.</strong> It’s where you’ll book every session from now on.</li>
 <li><strong>Sign your agreement and settle the first invoice</strong> from the Dubsado email.</li>
 <li><strong>Look out for your access code</strong> if you haven’t done the assessment yet.</li></ul>
-<div class="row"><a class="btn solid" href="/book" target="_blank" rel="noopener">Book my insight session</a></div><p class="hint" id="prev"></p></section></main>
+<div class="row"><a class="btn solid" href="/book" target="_blank" rel="noopener">Open my booking page</a></div><p class="hint" id="prev"></p></section></main>
 
 <script>
 {
@@ -173,7 +178,7 @@ const live=/catalystgrowthcoach\.co\.uk$|netlify\.app$/.test(location.hostname);
 function go(i){
  if(i<0||i>=N)return;
  steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('gone',k<i)});
- cur=i;bar.style.width=(i/(N-1)*100)+'%';back.classList.toggle('show',i>0&&i<N-1);
+ scrollTo({top:0,behavior:'smooth'});cur=i;bar.style.width=(i/(N-1)*100)+'%';back.classList.toggle('show',i>0&&i<N-1);
  const z=1+i*.025;scene.style.setProperty('--z',z);scene.style.setProperty('--x',(i%2?'-':'')+(i*.4)+'%');scene.style.setProperty('--y',(-i*.3)+'%');
  const f=steps[i].querySelector('input,.opt.on,.opt,.btn.solid');setTimeout(()=>f&&f.focus({preventScroll:true}),450);save();
 }
@@ -182,7 +187,7 @@ function names(){const f=first();$$('.fn').forEach(e=>e.textContent=f?f+', ':'')
 function finish(a){
  A.assessment=a;go(N-1);
  if(!live){$('#prev').textContent='Preview: your answers will send to John once this page is on the website.';return}
- fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'welcome',subject:'New client welcome answers: '+(A.name||'')+' ('+({'leaders':'Catalyst','atb-one-to-one':'at.theboard one-to-one','atb-circles':'at.theboard circle'}[FLOW]||FLOW)+')',flow:FLOW,name:A.name||'',email:A.email||'',keep_in_touch:A.keep_in_touch||'',preferred_time:A.preferred_time||'',session_length:A.session_length||'',success:A.success||'',assessment:a})}).catch(()=>{});
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'welcome',subject:'New client welcome answers: '+(A.name||'')+' ('+({'leaders':'Catalyst','atb-one-to-one':'at.theboard one-to-one','atb-circles':'at.theboard circle'}[FLOW]||FLOW)+')',flow:FLOW,name:A.name||'',email:A.email||'',keep_in_touch:A.keep_in_touch||'',preferred_time:A.preferred_time||'',session_length:A.session_length||'',success:A.success||'',booked:A.booked||'',assessment:a})}).catch(()=>{});
 }
 $$('[data-next]').forEach(b=>b.addEventListener('click',()=>go(cur+1)));
 function nameGo(){
@@ -200,6 +205,9 @@ $$('.step[data-key]').forEach(s=>s.querySelectorAll('.opt').forEach(o=>o.addEven
 })));
 addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const s=steps[cur];if(!s||!s.dataset.key)return;const o=s.querySelectorAll('.opt')[+e.key-1];if(o)o.click()});
 back.addEventListener('click',()=>go(cur-1));
+$('#bookNow').addEventListener('click',()=>{A.booked='Opened booking';save();setTimeout(()=>{$('#bookedRow').hidden=false},400)});
+$('#booked').addEventListener('click',()=>{A.booked='Booked';go(cur+1)});
+$('#bookLater').addEventListener('click',()=>{A.booked='Later';go(cur+1)});
 {const q=new URLSearchParams(location.search),nm=(q.get('name')||'').slice(0,80),st=q.get('start')||'',cd=(q.get('code')||'').slice(0,40);
  if(nm&&!$('#name').value){$('#name').value=nm;A.name=nm;names()}
  if(/^\d{4}-\d{2}-\d{2}$/.test(st)){const d=new Date(st+'T12:00:00'),sd=document.querySelector('.sum dd[data-k="Starts"]');if(sd&&!isNaN(d))sd.textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
