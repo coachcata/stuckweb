@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Welcome to Catalyst, the board</title>
+<meta name="claude:search" content="A calm, one-question-at-a-time welcome flow for new Catalyst coaching clients, set over a darkened scene of a coach at a whiteboard and an empty chair, with a rose and peach glow. Clients give their name and email, tap through a few answers, read how the first sessions run, start a strengths assessment and go on to book. Similar to Typeform.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--bf);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.bgwrap{position:fixed;inset:0;overflow:hidden;z-index:0}
+.scene{position:absolute;inset:-4%;width:108%;height:108%;transition:transform 2.4s cubic-bezier(.2,.7,.2,1);transform:scale(var(--z,1)) translate(var(--x,0),var(--y,0))}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(18px + env(safe-area-inset-top)) clamp(18px,4vw,44px) 14px}
+.mark{font:italic 400 20px/1 var(--hf);letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.back{background:none;border:0;color:var(--mute);font:400 15px var(--bf);cursor:pointer;padding:10px 4px;min-height:44px;opacity:0;pointer-events:none;transition:opacity .4s}
+.back.show{opacity:1;pointer-events:auto}
+.back:hover{color:var(--ink)}
+.bar{position:fixed;left:0;right:0;top:0;height:3px;z-index:6;background:rgba(255,255,255,.06)}
+.bar i{display:block;height:100%;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+main{position:relative;z-index:2;min-height:100%;display:grid;place-items:center;padding:110px clamp(18px,5vw,48px) 80px}
+.step{grid-area:1/1;width:min(640px,100%);text-align:center;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.7,.2,1),visibility 0s .9s}
+.step.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s ease .15s,transform 1s cubic-bezier(.2,.7,.2,1) .15s,visibility 0s}
+.step.gone{transform:translateY(-26px)}
+.kick{font:400 15px var(--bf);color:var(--acc);margin:0 0 14px}
+h1,h2{font-family:var(--hf);font-weight:var(--hw);line-height:1.06;margin:0 0 18px;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,64px)}
+h2{font-size:clamp(32px,5vw,50px)}
+p{margin:0 auto 26px;max-width:52ch;color:var(--mute)}
+.opts{display:grid;gap:12px;max-width:440px;margin:8px auto 0}
+.opt{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:14px 20px;border-radius:14px;color:var(--ink);font:400 18px var(--bf);text-align:left;cursor:pointer;transition:background .3s,border-color .3s,transform .2s}
+.opt:active{transform:scale(.985)}
+.opt kbd{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;border:1px solid var(--line);font:500 13px var(--bf);color:var(--mute)}
+.opt span small{display:block;font-size:14px;color:var(--mute);font-weight:300}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:12px 30px;border-radius:999px;font:400 17px var(--bf);cursor:pointer;text-decoration:none;transition:background .3s,color .3s,transform .2s}
+.btn:active{transform:scale(.98)}
+.row{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-top:8px}
+.field{display:block;width:100%;max-width:460px;margin:0 auto 22px;background:transparent;border:0;border-bottom:1.5px solid var(--line);color:var(--ink);font:400 clamp(24px,4vw,32px)/1.3 var(--hf);text-align:center;padding:10px 4px;outline:none;transition:border-color .3s}
+.field:focus{border-color:var(--acc)}
+.field::placeholder{color:var(--mute);opacity:.6}
+.hint{font-size:14px;color:var(--mute);margin-top:14px}
+.road{display:grid;gap:14px;text-align:left;margin:6px 0 30px}
+.road div{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.road b{grid-row:span 2;font:var(--hw) 40px/1 var(--hf);color:var(--acc)}
+.road strong{font:500 17px var(--bf);color:var(--ink)}
+.road span{color:var(--mute);font-size:16px}
+.road em{font-style:normal;color:var(--acc);font-size:14px}
+.tips{list-style:none;padding:0;margin:0 auto 30px;max-width:470px;text-align:left;display:grid;gap:12px}
+.tips li{position:relative;padding-left:30px;color:var(--mute)}
+.tips li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.tips strong{color:var(--ink);font-weight:500}
+/* booking page */
+#book{display:none;position:relative;z-index:2;padding:120px clamp(18px,5vw,48px) 90px;max-width:900px;margin:0 auto}
+body.booking main{display:none}
+body.booking #book{display:block;animation:rise 1s cubic-bezier(.2,.7,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+#book>h1{text-align:center}
+#book>p{text-align:center}
+.save{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:start;padding:20px 22px;border-radius:18px;background:var(--panel);border:1px solid var(--acc);backdrop-filter:blur(10px);margin:0 0 34px}
+.save svg{grid-row:span 3;width:30px;height:30px;color:var(--acc);margin-top:3px}
+.save strong{font:500 18px var(--bf)}
+.save p{margin:0;text-align:left;font-size:15px}
+.save .row{justify-content:flex-start;margin-top:8px}
+.save .btn{min-height:44px;padding:8px 20px;font-size:15px}
+.sessions{display:grid;gap:12px;margin-bottom:46px}
+.sess{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:18px;padding:16px 22px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;backdrop-filter:blur(8px);transition:border-color .3s,transform .3s,background .3s}
+a.sess:hover,a.sess:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.sess b{font:var(--hw) 44px/1 var(--hf);color:var(--acc)}
+.sess b small{font:400 14px var(--bf);color:var(--mute);margin-left:4px}
+.sess strong{display:block;font-weight:500}
+.sess span{color:var(--mute);font-size:15px}
+.sess em{font-style:normal;color:var(--acc);font-size:15px;white-space:nowrap}
+.sess.off{opacity:.55}
+@media(max-width:560px){.sess{grid-template-columns:64px minmax(0,1fr)}.sess em{grid-column:2}.sess b{font-size:36px}}
+.mind{padding:26px 24px;border-radius:20px;background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.mind h2{font-size:clamp(28px,4vw,38px);margin-bottom:8px}
+.mind p{margin:0 0 18px;text-align:left}
+.mind textarea{width:100%;min-height:150px;resize:vertical;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:400 17px/1.55 var(--bf);padding:16px;outline:none}
+.mind textarea:focus{border-color:var(--acc)}
+.mindrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.mic{display:none;align-items:center;gap:10px;border:0;border-radius:999px;min-height:52px;padding:10px 22px 10px 12px;font:500 16px var(--bf);cursor:pointer}
+.mic.show{display:inline-flex}
+.mic i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.18)}
+.mic.live i{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,255,255,.12)}}
+.status{font-size:15px;color:var(--mute);margin:12px 0 0;text-align:left}
+.foot{margin-top:40px;text-align:center;font-size:14px;color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.field:focus-visible{outline:none}
+.lab{display:block;font-size:14px;color:var(--mute);margin:6px 0 0}
+.field+.lab{margin-top:4px}
+.tips{margin-bottom:26px}
+.vid{display:block;width:100%;max-width:520px;aspect-ratio:16/9;margin:0 auto 24px;border-radius:14px;background:rgba(0,0,0,.45);border:1px solid var(--line)}
+.vid.ph{display:grid;place-content:center;justify-items:center;gap:8px;color:var(--ink);font-size:16px}
+.vid.ph small{color:var(--mute);font-size:13px}
+.play{width:58px;height:58px;border-radius:50%;background:var(--acc);position:relative}
+.play::after{content:"";position:absolute;left:23px;top:18px;border-left:16px solid #0c0c0e;border-top:11px solid transparent;border-bottom:11px solid transparent}
+.goalbox{width:100%;min-height:150px;resize:vertical;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:400 17px/1.55 var(--bf);padding:16px;outline:none;margin-bottom:6px}
+.goalbox:focus{border-color:var(--acc)}
+.sum{margin:0 auto 22px;max-width:480px;text-align:left;border:1px solid var(--line);border-radius:14px;background:var(--panel);backdrop-filter:blur(8px);overflow:hidden}
+.sum div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 18px;border-top:1px solid var(--line)}
+.sum div:first-child{border-top:0}
+.sum dt{color:var(--mute);font-size:14px;padding-top:2px}.sum dd{margin:0;color:var(--ink)}
+.sum div:last-child dd{color:var(--acc);font-weight:500}
+.conf{display:grid;gap:4px;max-width:480px;margin:0 auto 22px;padding:14px 18px;border-left:3px solid var(--acc);background:var(--panel);backdrop-filter:blur(8px);text-align:left;border-radius:4px}
+.conf strong{color:var(--acc);font-weight:500;font-size:14px}.conf span{color:var(--ink);font-size:16px}
+.code{display:grid;gap:6px;justify-items:center;max-width:420px;margin:0 auto 20px;padding:16px;border:1px dashed var(--acc);border-radius:14px;background:var(--panel)}
+.code span{font-size:14px;color:var(--mute)}.code b{font:500 22px/1.2 var(--bf);letter-spacing:.06em;color:var(--ink);word-break:break-all}
+.code .btn{min-height:40px;padding:6px 18px;font-size:14px}
+.skip{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;cursor:pointer;min-height:44px}
+main{padding-bottom:80px}
+:root{--bg:#0c0b10;--ink:#f2f0ec;--mute:rgba(242,240,236,.66);--acc:#f4a27a;--acc2:#d9587a;--panel:rgba(14,12,20,.5);--line:rgba(244,162,122,.55);--hf:"Cormorant Garamond",Georgia,serif;--bf:"DM Sans",system-ui,sans-serif;--hw:400}
+.bgwrap::after{content:"";position:absolute;inset:0;background:
+radial-gradient(60% 55% at 0% 100%,rgba(217,88,122,.55),transparent 70%),
+radial-gradient(55% 60% at 100% 0%,rgba(244,162,122,.45),transparent 70%),
+radial-gradient(40% 40% at 100% 100%,rgba(217,88,122,.3),transparent 70%),
+linear-gradient(rgba(12,11,16,.58),rgba(12,11,16,.72));transition:opacity 1.2s}
+.bgwrap::before{content:"";position:absolute;inset:0;z-index:1;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.25) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.25) 1px,transparent 1px);background-size:5px 5px;mix-blend-mode:overlay;pointer-events:none}
+.scene{filter:saturate(.8)}
+h1,h2{font-style:italic;font-weight:300}
+.opt{border:1px solid var(--line);background:rgba(12,11,16,.35)}
+.opt:hover,.opt:focus-visible{background:rgba(244,162,122,.14);border-color:var(--acc)}
+.opt.on{background:linear-gradient(90deg,rgba(217,88,122,.4),rgba(244,162,122,.4));border-color:var(--acc)}
+.btn{border:1px solid var(--acc);color:var(--ink);background:transparent}
+.btn:hover,.btn:focus-visible{background:rgba(244,162,122,.16)}
+.btn.solid{background:linear-gradient(90deg,var(--acc2),var(--acc));border-color:transparent;color:#1a0f12}
+.bar i{background:linear-gradient(90deg,var(--acc2),var(--acc))}
+.mic{background:linear-gradient(135deg,var(--acc2),var(--acc));color:#1a0f12}</style></head>
+<body>
+<div class="bgwrap"><svg class="scene" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16131c"/><stop offset="1" stop-color="#07060a"/></linearGradient><radialGradient id="lamp" cx=".55" cy=".3" r=".6"><stop offset="0" stop-color="#3a3346"/><stop offset="1" stop-color="#0d0b12"/></radialGradient><filter id="soft"><feGaussianBlur stdDeviation="2.2"/></filter></defs><rect width="1600" height="1000" fill="url(#lamp)"/><rect y="690" width="1600" height="310" fill="url(#fl)"/><g filter="url(#soft)"><rect x="430" y="150" width="820" height="480" rx="6" fill="#4a4556" stroke="#5c566a" stroke-width="10"/><rect x="470" y="630" width="740" height="14" fill="#3a3544"/><g fill="none" stroke-linecap="round" stroke-width="7" opacity=".85"><path d="M520 240c60-20 140-18 210 0" stroke="#c8956c"/><path d="M520 300h170M520 340h120M520 380h150" stroke="#8d879a"/><circle cx="880" cy="320" r="78" stroke="#c8956c"/><path d="M760 320h40M960 320h80l-18-14M1040 320l-18 14" stroke="#8d879a"/><rect x="1060" y="270" width="140" height="100" rx="10" stroke="#8d879a"/><path d="M540 470c80 60 220 70 330 20s200-40 300 10" stroke="#d9587a" opacity=".7"/><path d="M540 560h110M700 560h150M900 560h90" stroke="#8d879a"/></g><g fill="#0b0a0f"><circle cx="1330" cy="300" r="36"/><path d="M1290 350c-30 10-46 40-50 90l-8 140h34l10 300h42l12-210 12 210h42l10-300h30l-8-150c-4-50-20-70-50-80z"/><path d="M1300 370l-90-40-6 18 84 52z"/></g><g fill="#050407"><path d="M560 600h230l-10 210H570z"/><rect x="545" y="800" width="270" height="34" rx="6"/><rect x="560" y="830" width="16" height="170"/><rect x="784" y="830" width="16" height="170"/><rect x="640" y="830" width="12" height="150"/><rect x="708" y="830" width="12" height="150"/></g><path d="M0 900h1600v100H0z" fill="#030205"/></g></svg></div>
+<div class="bar"><i id="bar"></i></div>
+<header><a class="mark" href="#" id="home">Catalyst Growth Coaching</a><button class="back" id="back" type="button">&larr; Back</button></header>
+<form name="welcome" data-netlify="true" hidden><input name="flow"><input name="name"><input name="email"><input name="keep_in_touch"><input name="preferred_time"><input name="session_length"><input name="assessment"><textarea name="success"></textarea></form>
+<main id="flow"><section class="step"><h1>Welcome. Your seat at the board is ready.</h1><div class="vid ph"><span class="play"></span><span>A short welcome from John</span><small>Video to be added</small></div><p>Picture yourself in that chair. Before we sit down together for the first time, there are five short questions, a look at how we’ll begin, and your strengths assessment. It takes about three minutes, and almost all of it is a tap.</p><div class="row"><button class="btn solid" data-next type="button">Take your seat</button></div></section><section class="step"><p class="kick">Question 1 of 5</p><h2>Who are we welcoming?</h2>
+<label class="lab" for="name">Your full name</label><input class="field" id="name" autocomplete="name" placeholder="Your full name" enterkeyhint="next">
+<label class="lab" for="email">Your email</label><input class="field" id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" enterkeyhint="next">
+<div class="row"><button class="btn solid" id="nameGo" type="button">Continue</button></div><p class="hint" id="nameHint">These are the only two things you’ll need to type.</p></section><section class="step" data-key="keep_in_touch"><p class="kick">Question 2 of 5</p><h2><span class="fn"></span>how would you like me to keep in touch between sessions?</h2><div class="opts"><button class="opt" type="button" data-v="Text message"><kbd>1</kbd><span>Text message<small>A normal text to your phone</small></span></button><button class="opt" type="button" data-v="WhatsApp"><kbd>2</kbd><span>WhatsApp<small>A message on WhatsApp</small></span></button></div></section><section class="step" data-key="preferred_time"><p class="kick">Question 3 of 5</p><h2>What time of day suits you best for sessions?</h2><p>I’ll keep this in mind when we plan your sessions.</p><div class="opts"><button class="opt" type="button" data-v="Morning"><kbd>1</kbd><span>Morning<small>Before 12</small></span></button><button class="opt" type="button" data-v="Midday"><kbd>2</kbd><span>Midday<small>Around lunchtime</small></span></button><button class="opt" type="button" data-v="Afternoon"><kbd>3</kbd><span>Afternoon<small>After 2pm</small></span></button></div></section><section class="step" data-key="session_length"><p class="kick">Question 4 of 5</p><h2>Which session length suits you best?</h2><p>This is your usual rhythm. You can still book any length whenever you need it.</p><div class="opts"><button class="opt" type="button" data-v="60 minutes"><kbd>1</kbd><span>60 minutes</span></button><button class="opt" type="button" data-v="90 minutes"><kbd>2</kbd><span>90 minutes</span></button></div></section><section class="step" id="goalStep"><p class="kick">Question 5 of 5</p><h2>Six months from now, what would make this coaching worth it?</h2>
+<p>Speak or type. A rough answer is perfect. We’ll sharpen it together in our first session.</p>
+<label class="lab" for="goal" style="position:absolute;left:-9999px">Your answer</label>
+<textarea class="goalbox" id="goal" placeholder="Tap the microphone and talk, or type here"></textarea>
+<div class="row"><button class="mic" id="mic" type="button"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Tap and speak</span></button><button class="btn solid" id="goalGo" type="button">Continue</button></div>
+<p class="hint"><button class="skip" id="goalSkip" type="button">Skip for now</button></p></section><section class="step"><h2>How our first two sessions work</h2><div class="road"><div><b>1</b><strong>The insight session <em>&middot; 90 minutes</em></strong><span>We go through your CliftonStrengths results together and look at what they say about the way you think, decide and lead.</span></div><div><b>2</b><strong>Applying the insight <em>&middot; 90 minutes</em></strong><span>You bring a real challenge from your work, and we use what you learned in the first session to decide how you’ll approach it.</span></div></div><div class="row"><button class="btn solid" data-next type="button">That makes sense</button></div></section><section class="step"><div class="conf"><strong>Confidential</strong><span>What you share with me stays between us. That holds even when your company is paying for the coaching.</span></div><h2>Your agreement and invoice</h2>
+<p>Here’s what your invoice covers. The agreement and invoice come by email from Dubsado. Please sign and pay before our first session, so the session is all yours. Can’t find the email? Check your junk folder, or reply to my text.</p>
+<dl class="sum"><div><dt>Programme</dt><dd data-k="Programme">One-to-one leadership coaching</dd></div><div><dt>Sessions</dt><dd data-k="Sessions">One a week</dd></div><div><dt>Price</dt><dd data-k="Price">£1,200 a month</dd></div><div><dt>Starts</dt><dd data-k="Starts">From your first session</dd></div><div><dt>Payment</dt><dd data-k="Payment">Up front, at the start of each month</dd></div></dl>
+<div class="row" style="margin-bottom:18px"><a class="btn" id="inv" href="#" target="_blank" rel="noopener">View and pay your invoice</a></div><p class="hint" id="invNote"></p>
+<div class="row"><button class="btn solid" data-next type="button">Got it</button></div></section><section class="step"><p class="kick">Last step</p><h2>Your strengths assessment</h2>
+<p>The assessment is what our first session is built on. A few things help it give a true picture of you.</p>
+<ul class="tips"><li><strong>Have your access code ready.</strong> It comes by email, either from me or from Gallup. You’ll paste it in on the next page.</li>
+<li><strong>Set aside around 35 minutes</strong> somewhere quiet where you won’t be interrupted.</li>
+<li><strong>Go with your gut.</strong> Each question gives you 20 seconds, and your first instinct is usually the right answer.</li>
+<li><strong>Answer as you are,</strong> not as you think you should be at work.</li></ul>
+<div class="code" id="codeBox" hidden><span>Your access code</span><b id="codeVal"></b><button class="btn" type="button" id="codeCopy">Copy code</button></div>
+<div class="row"><a class="btn solid" id="gallup" href="https://my.gallup.com/_Home/RedeemAccessCode" target="_blank" rel="noopener">Open the assessment</a><button class="btn" type="button" id="later">I’ll do it later</button></div></section><section class="step"><h1>You’re all set<span class="fn2"></span>.</h1>
+<p>Your answers are with me. The last thing to do is book your first session.</p>
+<ul class="tips"><li><strong>Pick a time on the booking page.</strong> Dubsado will email you straight away with the date, time and how to join.</li>
+<li><strong>Save the booking page.</strong> It’s where you’ll book every session from now on.</li>
+<li><strong>Sign your agreement and settle the first invoice</strong> from the Dubsado email.</li>
+<li><strong>Look out for your access code</strong> if you haven’t done the assessment yet.</li></ul>
+<div class="row"><a class="btn solid" href="/book" target="_blank" rel="noopener">Book my insight session</a></div><p class="hint" id="prev"></p></section></main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const FLOW="leaders",KEY='welcome-'+FLOW;
+const steps=$$('.step'),N=steps.length,bar=$('#bar'),back=$('#back'),scene=$('.scene');
+const A={};let cur=-1;
+const live=/catalystgrowthcoach\.co\.uk$|netlify\.app$/.test(location.hostname);
+function go(i){
+ if(i<0||i>=N)return;
+ steps.forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('gone',k<i)});
+ cur=i;bar.style.width=(i/(N-1)*100)+'%';back.classList.toggle('show',i>0&&i<N-1);
+ const z=1+i*.025;scene.style.setProperty('--z',z);scene.style.setProperty('--x',(i%2?'-':'')+(i*.4)+'%');scene.style.setProperty('--y',(-i*.3)+'%');
+ const f=steps[i].querySelector('input,.opt.on,.opt,.btn.solid');setTimeout(()=>f&&f.focus({preventScroll:true}),450);save();
+}
+function first(){return (A.name||'').trim().split(/\s+/)[0]||''}
+function names(){const f=first();$$('.fn').forEach(e=>e.textContent=f?f+', ':'');$$('.fn2').forEach(e=>e.textContent=f?', '+f:'')}
+function finish(a){
+ A.assessment=a;go(N-1);
+ if(!live){$('#prev').textContent='Preview: your answers will send to John once this page is on the website.';return}
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'welcome',flow:FLOW,name:A.name||'',email:A.email||'',keep_in_touch:A.keep_in_touch||'',preferred_time:A.preferred_time||'',session_length:A.session_length||'',success:A.success||'',assessment:a})}).catch(()=>{});
+}
+$$('[data-next]').forEach(b=>b.addEventListener('click',()=>go(cur+1)));
+function nameGo(){
+ const n=$('#name').value.trim(),e=$('#email').value.trim(),h=$('#nameHint');
+ if(!n){h.textContent='Please add your name.';$('#name').focus();return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){h.textContent='Please add your email, so your booking details reach you.';$('#email').focus();return}
+ A.name=n;A.email=e;names();go(cur+1);
+}
+$('#nameGo').addEventListener('click',nameGo);
+$('#name').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#email').focus()}});
+$('#email').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();nameGo()}});
+$('#name').addEventListener('input',e=>A.name=e.target.value);$('#email').addEventListener('input',e=>A.email=e.target.value);
+$$('.step[data-key]').forEach(s=>s.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{
+ s.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===o));A[s.dataset.key]=o.dataset.v;setTimeout(()=>go(cur+1),380);
+})));
+addEventListener('keydown',e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const s=steps[cur];if(!s||!s.dataset.key)return;const o=s.querySelectorAll('.opt')[+e.key-1];if(o)o.click()});
+back.addEventListener('click',()=>go(cur-1));
+{const q=new URLSearchParams(location.search),nm=(q.get('name')||'').slice(0,80),st=q.get('start')||'',cd=(q.get('code')||'').slice(0,40);
+ if(nm&&!$('#name').value){$('#name').value=nm;A.name=nm;names()}
+ if(/^\d{4}-\d{2}-\d{2}$/.test(st)){const d=new Date(st+'T12:00:00'),sd=document.querySelector('.sum dd[data-k="Starts"]');if(sd&&!isNaN(d))sd.textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+ if(cd){$('#codeVal').textContent=cd;$('#codeBox').hidden=false;$('#codeCopy').addEventListener('click',()=>navigator.clipboard?.writeText(cd).then(()=>$('#codeCopy').textContent='Copied',()=>{}))}}
+{const q=new URLSearchParams(location.search),FQ={monthly:'One a month',twice:'Two a month',weekly:'One a week'},f=q.get('freq'),am=(q.get('amount')||'').replace(/[^\d.]/g,'');
+ const sd=document.querySelector('.sum dd[data-k="Sessions"]'),pd=document.querySelector('.sum dd[data-k="Price"]');
+ if(sd&&FQ[f])sd.textContent=FQ[f];
+ if(pd&&am&&+am>0)pd.textContent='£'+(+am).toLocaleString('en-GB',{minimumFractionDigits:+am%1?2:0})+' a month';}
+{const u=new URLSearchParams(location.search).get('invoice')||'',ok=/^https:\/\/([a-z0-9-]+\.)*(catalystgrowthcoach\.co\.uk|dubsado\.com)\//i.test(u),inv=$('#inv'),n=$('#invNote');
+ if(ok)inv.href=u;
+ else if(live){inv.style.display='none';n.textContent='Your invoice link is in the Dubsado email.'}
+ else{inv.addEventListener('click',e=>e.preventDefault());n.textContent='Preview: each client’s own invoice link opens here.'}}
+const goal=$('#goal');goal.addEventListener('input',()=>A.success=goal.value);
+$('#goalGo').addEventListener('click',()=>{A.success=goal.value.trim();if(on)stopMic();go(cur+1)});
+$('#goalSkip').addEventListener('click',()=>{if(on)stopMic();go(cur+1)});
+const mic=$('#mic');let dict=null,rec=null,on=false,base='';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setLive(v){on=v;mic.classList.toggle('live',v);mic.querySelector('span').textContent=v?'Listening, tap to stop':'Tap and speak'}
+function stopMic(){if(dict)dict.stop().catch(()=>{});else rec&&rec.stop()}
+if(window.claude?.use){window.claude.use('dictation').then(d=>{if(!d)return;dict=d;mic.classList.add('show');
+ d.onPartial(({text})=>{goal.value=base+text});d.onFinal(({text})=>{base=base+text+' ';goal.value=base;A.success=goal.value});d.onState(({state})=>setLive(state==='listening'))}).catch(()=>{})}
+else if(SR)mic.classList.add('show');
+mic.addEventListener('click',()=>{
+ if(on){stopMic();return}
+ base=goal.value?goal.value.replace(/\s*$/,' '):'';
+ if(dict){dict.start().catch(()=>setLive(false));return}
+ if(!SR)return;rec=new SR();rec.lang='en-GB';rec.interimResults=true;rec.continuous=true;
+ rec.onresult=e=>{let f='',p='';for(const r of e.results)(r.isFinal?(f+=r[0].transcript+' '):(p+=r[0].transcript));goal.value=base+f+p;A.success=goal.value};
+ rec.onend=()=>setLive(false);rec.onerror=()=>setLive(false);rec.start();setLive(true);
+});
+$('#gallup').addEventListener('click',()=>setTimeout(()=>finish('Started'),300));
+$('#later').addEventListener('click',()=>finish('Later'));
+$('#home').addEventListener('click',e=>{e.preventDefault();go(0)});
+function save(){try{sessionStorage.setItem(KEY,JSON.stringify({A,cur}))}catch(e){}}
+function start(d){
+ let s=d&&d.A?d:null;try{s=s||JSON.parse(sessionStorage.getItem(KEY)||'null')}catch(e){}
+ if(s){Object.assign(A,s.A||{});$('#name').value=A.name||$('#name').value;$('#email').value=A.email||'';$('#goal').value=A.success||'';names();
+  $$('.step[data-key]').forEach(st=>st.querySelectorAll('.opt').forEach(o=>o.classList.toggle('on',A[st.dataset.key]===o.dataset.v)))}
+ go(s&&s.cur>0&&s.cur<N-1?s.cur:0);
+}
+window.claude?.hot?.snapshot(()=>({A,cur}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??null);
+}
+</script></body></html>
