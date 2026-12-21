@@ -45,5 +45,12 @@ http://www.catalystgrowthcoach.co.uk/*   https://catalystgrowthcoach.co.uk/:spla
 /board/start              /board-start.html             200
 /board/one-to-one/start   /board-one-to-one-start.html  200
 
+# Client welcome flows and booking pages (noindex, sent to clients directly).
+/welcome/leaders          /welcome-leaders.html         200
+/welcome/one-to-one       /welcome-one-to-one.html      200
+/welcome/circle           /welcome-circle.html          200
+/book                     /book-catalyst.html           200
+/board/book               /book-board.html              200
+
 # Privacy policy, linked from the ad landing pages' footers.
 /privacy                  /privacy.html                 200

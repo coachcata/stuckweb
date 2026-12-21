@@ -1,0 +1,133 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Book a session, Catalyst</title>
+<meta name="claude:search" content="A booking page for Catalyst Growth Coaching clients, dark with warm cognac accents and an elegant italic serif. It lists session lengths for one-to-one coaching that open a booking diary, with a note on saving the page and a box to say what is on your mind, typed or spoken.">
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 var(--bf);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.hero{padding:calc(26px + env(safe-area-inset-top)) 0 42px}
+.wrap{max-width:860px;margin:0 auto;padding:0 clamp(18px,5vw,40px)}
+h1{margin:44px 0 14px}
+.hero p{max-width:56ch;margin:0;color:var(--mute)}
+.tabs{display:flex;gap:10px;margin:34px 0 0;flex-wrap:wrap}
+.tabs button{flex:1 1 160px;min-height:58px;border-radius:14px;border:1px solid var(--line);background:transparent;color:inherit;font:500 17px var(--bf);cursor:pointer;transition:background .3s,border-color .3s,color .3s;text-align:left;padding:10px 18px}
+.tabs button small{display:block;font-weight:300;font-size:14px;opacity:.75}
+.tabs button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,transparent)}
+.save{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;padding:20px 22px;border-radius:16px;border:1.5px solid var(--acc);background:var(--card);margin:34px 0 30px}
+.save svg{grid-row:span 3;width:28px;height:28px;color:var(--acc);margin-top:2px}
+.save strong{font-weight:500;font-size:18px}
+.save p{margin:0;color:var(--mute);font-size:15px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 24px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:inherit;font:400 16px var(--bf);cursor:pointer;text-decoration:none}
+.btn.solid{border-color:transparent;font-weight:500}
+.part{display:none;animation:rise .6s cubic-bezier(.2,.7,.2,1)}
+.part.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.part h2{font:500 22px/1.3 var(--bf);margin:0 0 6px}
+.part>p{color:var(--mute);margin:0 0 20px;max-width:60ch}
+.list{display:grid;gap:10px}
+.sess{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 22px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;transition:border-color .3s,transform .3s}
+a.sess:hover,a.sess:focus-visible{border-color:var(--acc);transform:translateY(-2px)}
+.min{color:var(--acc)}.min small{font:400 14px var(--bf);color:var(--mute);margin-left:4px}
+.sess strong{display:block;font-weight:500}
+.sess span{color:var(--mute);font-size:15px}
+.sess em{font-style:normal;font-weight:500;color:var(--acc);white-space:nowrap}
+.sess.off{opacity:.5}
+@media(max-width:560px){.sess{grid-template-columns:70px minmax(0,1fr)}.sess em{grid-column:2}.min{font-size:36px!important}}
+.mind{margin:46px 0 0;padding:26px 24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.mind h2{font:500 24px/1.25 var(--bf);margin:0 0 6px}
+.mind p{color:var(--mute);margin:0 0 16px}
+textarea{width:100%;min-height:150px;resize:vertical;background:transparent;border:1px solid var(--line);border-radius:12px;color:inherit;font:400 17px/1.55 var(--bf);padding:14px;outline:none}
+textarea:focus,.who input:focus{border-color:var(--acc)}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.who label{display:grid;gap:6px;font-size:14px;color:var(--mute)}
+.who input{min-height:48px;background:transparent;border:1px solid var(--line);border-radius:12px;color:var(--ink);font:400 16px var(--bf);padding:10px 14px;outline:none}
+.mic{display:none;align-items:center;gap:10px;min-height:52px;padding:8px 20px 8px 10px;border-radius:999px;border:0;background:var(--acc);color:#0c0c0e;font:500 16px var(--bf);cursor:pointer}
+.mic.show{display:inline-flex}
+.mic i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.15)}
+.mic.live i{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(200,149,108,.3)}}
+.status{font-size:15px;color:var(--mute);margin:12px 0 0}
+.strip{margin-top:60px;padding:22px 0;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--bg:#0c0c0e;--ink:#f2f0ec;--mute:#a8a5a0;--acc:#c8956c;--card:#16151a;--line:#2a282e;--hf:"Cormorant Garamond",Georgia,serif;--bf:"DM Sans",system-ui,sans-serif}
+h1{font:italic 300 clamp(40px,6vw,60px)/1.05 var(--hf)}
+.min{font:500 46px/1 var(--hf)}
+.hero{background:radial-gradient(70% 90% at 85% 0%,rgba(200,149,108,.22),transparent 70%)}
+.logo{font:italic 400 22px/1 var(--hf);color:var(--ink)}
+.solid{background:var(--acc);color:#0c0c0e}</style></head><body>
+<form name="on-my-mind" data-netlify="true" hidden><input name="brand"><input name="part"><input name="name"><input name="email"><textarea name="message"></textarea></form>
+<header class="hero"><div class="wrap">
+ <span class="logo">Catalyst Growth Coaching</span>
+ <h1>Book a session with John</h1>
+ <p>Choose the session length that suits what you want to work on. Each one opens John’s diary so you can pick a day and time.</p>
+ 
+</div></header>
+<main class="wrap">
+ <div class="save">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+  <strong>Save this page. It’s where you book any session, any time.</strong>
+  <p>On iPhone, tap the Share button, then Add to Home Screen. On Android, tap the three dots, then Add to Home screen. On a computer, press Ctrl and D (Cmd and D on a Mac).</p>
+  <div class="row"><button class="btn" id="copy" type="button">Copy the link to this page</button><span class="status" id="copied" style="margin:0"></span></div>
+ </div>
+ <section class="part on" id="p-leaders" data-id="leaders"><h2>Your one-to-one coaching</h2><p>For your own sessions as a leader, whatever is on your plate.</p><div class="list"><a class="sess" href="https://portal.catalystgrowthcoach.co.uk/public/appointment-scheduler/60408b939a990eb634df1b93/schedule" target="_blank" rel="noopener"><b class="min">15<small>min</small></b><span><strong>Quick connect</strong>A short check-in, or one decision to talk through.</span><em>Book</em></a><a class="sess" href="https://portal.catalystgrowthcoach.co.uk/public/appointment-scheduler/603fe471e1bb4c3215885d81/schedule" target="_blank" rel="noopener"><b class="min">30<small>min</small></b><span><strong>Focused session</strong>Enough time to work through one issue properly.</span><em>Book</em></a><a class="sess" href="https://portal.catalystgrowthcoach.co.uk/public/appointment-scheduler/6040903c2c6afaa004b25015/schedule" target="_blank" rel="noopener"><b class="min">60<small>min</small></b><span><strong>Coach and connect</strong>A full coaching session, our usual rhythm.</span><em>Book</em></a><div class="sess off"><b class="min">75<small>min</small></b><span><strong>Extended session</strong>Extra room when there’s more on the table.</span><em>Link to add</em></div><a class="sess" href="https://portal.catalystgrowthcoach.co.uk/public/appointment-scheduler/60408c56e4d8cab6cad8184b/schedule" target="_blank" rel="noopener"><b class="min">90<small>min</small></b><span><strong>Deep session</strong>Unhurried time at the whiteboard for something big.</span><em>Book</em></a></div></section>
+ <div class="mind">
+  <h2>Booked? Tell John what’s on your mind.</h2>
+  <p>A sentence or two is plenty. It goes straight to John, so he can read it before you meet. Tap the microphone and speak, or type if you prefer.</p>
+  <div class="who"><label>Your name<input id="nm" autocomplete="name" placeholder="Your name"></label><label>Your email<input id="em" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com"></label></div>
+  <label for="msg" style="position:absolute;left:-9999px">What’s on your mind</label>
+  <textarea id="msg" placeholder="What’s on your mind before the session?"></textarea>
+  <div class="row" style="margin-top:14px">
+   <button class="mic" id="mic" type="button"><i><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></i><span>Tap and speak</span></button>
+   <button class="btn solid" id="send" type="button">Send to John</button>
+  </div>
+  <p class="status" id="st" aria-live="polite"></p>
+ </div>
+</main>
+<footer class="strip"><div class="wrap">Catalyst Growth Coaching &middot; catalystgrowthcoach.co.uk</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const brand="Book a session, Catalyst";
+const live=/catalystgrowthcoach\.co\.uk$|netlify\.app$/.test(location.hostname);
+function show(id){
+ if(!$('#p-'+id))id=$$('.part')[0].dataset.id;
+ $$('.part').forEach(p=>p.classList.toggle('on',p.dataset.id===id));
+ $$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===id));
+ const sq=$('#sq');if(sq)sq.querySelectorAll('b').forEach((b,i)=>b.style.display=(id==='one-to-one'&&i>1)?'none':'');
+}
+$$('.tabs button').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.t}));
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+$('#copy').addEventListener('click',()=>{const u=location.href;navigator.clipboard?.writeText(u).then(()=>$('#copied').textContent='Link copied.',()=>$('#copied').textContent=u)});
+$('#send').addEventListener('click',()=>{
+ const m=$('#msg').value.trim(),nm=$('#nm').value.trim(),em=$('#em').value.trim(),st=$('#st');
+ if(!nm){st.textContent='Please add your name.';$('#nm').focus();return}
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){st.textContent='Please add your email so John can reply.';$('#em').focus();return}
+ if(!m){st.textContent='Add a line or two first.';$('#msg').focus();return}
+ if(!live){st.textContent='Preview: this will send to John once the page is on the website.';return}
+ st.textContent='Sending…';
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'on-my-mind',brand,part:$('.part.on').dataset.id,name:nm,email:em,message:m})})
+  .then(r=>r.ok).catch(()=>false).then(ok=>{st.textContent=ok?'Sent. John will read this before your session.':'That didn’t send. Please try again in a moment.';if(ok)$('#msg').value=''});
+});
+const mic=$('#mic'),msg=$('#msg');let dict=null,rec=null,on=false,base='';
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+function setLive(v){on=v;mic.classList.toggle('live',v);mic.querySelector('span').textContent=v?'Listening, tap to stop':'Tap and speak'}
+if(window.claude?.use){window.claude.use('dictation').then(d=>{if(!d)return;dict=d;mic.classList.add('show');
+ d.onPartial(({text})=>{msg.value=base+text});d.onFinal(({text})=>{base=base+text+' ';msg.value=base});d.onState(({state})=>setLive(state==='listening'))}).catch(()=>{})}
+else if(SR)mic.classList.add('show');
+mic.addEventListener('click',()=>{
+ if(dict){if(on){dict.stop().catch(()=>{});return}base=msg.value?msg.value.replace(/\s*$/,' '):'';dict.start().catch(()=>setLive(false));return}
+ if(!SR)return;if(on){rec&&rec.stop();return}
+ rec=new SR();rec.lang='en-GB';rec.interimResults=true;rec.continuous=true;base=msg.value?msg.value.replace(/\s*$/,' '):'';
+ rec.onresult=e=>{let f='',p='';for(const r of e.results)(r.isFinal?(f+=r[0].transcript+' '):(p+=r[0].transcript));msg.value=base+f+p};
+ rec.onend=()=>setLive(false);rec.onerror=()=>setLive(false);rec.start();setLive(true);
+});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea,#nm,#em').forEach(e=>{was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b){e.value=b}})})</script>
+</body></html>
