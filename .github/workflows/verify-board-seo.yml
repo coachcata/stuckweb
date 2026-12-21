@@ -46,11 +46,11 @@ jobs:
           grep -q 'name="robots"' /tmp/board.html && bad "robots meta on /board" || ok "no robots meta"
           [ "$(grep -o '<h1' /tmp/board.html | wc -l)" = 1 ] && ok "exactly one h1" || bad "h1 count"
           grep -q "<h1 class=\"eb\">A men&rsquo;s business group for owner-managers in Milton Keynes</h1>" /tmp/board.html && ok "h1 text" || bad "h1 text"
-          grep -q "<title>Men's Business Group in Milton Keynes | at.theboard</title>" /tmp/board.html && ok "title" || bad "title"
-          grep -q 'content="A circle of five owner-managers in Milton Keynes. Twelve months, in person and online every month, one whiteboard. Men only. Start with a free hour."' /tmp/board.html && ok "meta description" || bad "meta description"
+          grep -q "<title>Men's Business Group in Milton Keynes | at.theboard circles</title>" /tmp/board.html && ok "title" || bad "title"
+          grep -q 'content="A circle of five owner-managers in Milton Keynes. Twelve months, in person and online every month, one whiteboard. Men only. Start with a free Whiteboard Session."' /tmp/board.html && ok "meta description" || bad "meta description"
           grep -q 'rel="canonical" href="https://catalystgrowthcoach.co.uk/board"' /tmp/board.html && ok "canonical" || bad "canonical"
           for s in "data-md=\"opening\"" "In person at the Shire Retreat, Milton Keynes" "John Obidipe runs at.theboard" \
-                   "What owners ask before they join" "Page last reviewed" "Twelve months of pushing harder" \
+                   "What owners ask before they join" "Page last reviewed" "Twelve months, in person and online every month" \
                    'name="form-name" value="the-hour"' 'name="found"' "business-groups-milton-keynes"; do
             grep -q "$s" /tmp/board.html && ok "in raw HTML: $s" || bad "missing from raw HTML: $s"
           done
