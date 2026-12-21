@@ -60,7 +60,7 @@ h1{font:italic 300 clamp(40px,6vw,60px)/1.05 var(--hf)}
 .hero{background:radial-gradient(70% 90% at 85% 0%,rgba(200,149,108,.22),transparent 70%)}
 .logo{font:italic 400 22px/1 var(--hf);color:var(--ink)}
 .solid{background:var(--acc);color:#0c0c0e}</style></head><body>
-<form name="on-my-mind" data-netlify="true" hidden><input name="brand"><input name="part"><input name="name"><input name="email"><textarea name="message"></textarea></form>
+<form name="on-my-mind" data-netlify="true" hidden><input name="subject"><input name="brand"><input name="part"><input name="name"><input name="email"><textarea name="message"></textarea></form>
 <header class="hero"><div class="wrap">
  <span class="logo">Catalyst Growth Coaching</span>
  <h1>Book a session with John</h1>
@@ -111,7 +111,7 @@ $('#send').addEventListener('click',()=>{
  if(!m){st.textContent='Add a line or two first.';$('#msg').focus();return}
  if(!live){st.textContent='Preview: this will send to John once the page is on the website.';return}
  st.textContent='Sending…';
- fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'on-my-mind',brand,part:$('.part.on').dataset.id,name:nm,email:em,message:m})})
+ fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'on-my-mind',subject:'Client note before session: '+nm,brand,part:$('.part.on').dataset.id,name:nm,email:em,message:m})})
   .then(r=>r.ok).catch(()=>false).then(ok=>{st.textContent=ok?'Sent. John will read this before your session.':'That didn’t send. Please try again in a moment.';if(ok)$('#msg').value=''});
 });
 const mic=$('#mic'),msg=$('#msg');let dict=null,rec=null,on=false,base='';
